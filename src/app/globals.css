@@ -554,10 +554,10 @@ section.block { padding-block: clamp(80px, 10vw, 136px) 0; }
 .hero3-slide--copy .hero3-img { object-position: 0% 50%; }
 .hero3-cap { display: none; } /* phones and tablets only, see the 1080px query */
 .hero3-backdrop { object-fit: cover; z-index: 0; filter: blur(28px) saturate(1.1); transform: scale(1.15); user-select: none; pointer-events: none; }
-/* The main banner's left side is bright sky: a deep blue wash behind the text keeps it readable, and clears before the products */
+/* The main banner's left side is light green: a deep green wash behind the text keeps it readable, and clears before the products */
 .hero3-slide--copy::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(5, 32, 72, .94) 0%, rgba(5, 32, 72, .86) 24%, rgba(5, 32, 72, .5) 36%, rgba(5, 32, 72, 0) 47%);
+  background: linear-gradient(90deg, rgba(6, 52, 20, .94) 0%, rgba(6, 52, 20, .86) 24%, rgba(6, 52, 20, .45) 33%, rgba(6, 52, 20, 0) 39%);
 }
 .hero3-copy {
   position: absolute; inset: 0; z-index: 1;
@@ -566,7 +566,7 @@ section.block { padding-block: clamp(80px, 10vw, 136px) 0; }
 }
 .hero3-title {
   margin: 0; max-width: 600px;
-  font-family: var(--font-jakarta); font-weight: 800; font-size: clamp(28px, 3.1cqw, 52px); line-height: 1.06; letter-spacing: -0.0417em;
+  font-family: var(--font-inter); font-weight: 700; font-size: clamp(26px, 2.7cqw, 44px); line-height: 1.16; letter-spacing: .02em; /* clear, open type: client feedback */
 }
 .hero3-title span { color: #FFFFFF; }
 .hero3-sub { margin: 24px 0 0; max-width: min(420px, 30cqw); /* Figma: title, 24px, text, 36px, button */ font-family: var(--font-jakarta); font-size: clamp(15px, 1.3cqw, 18px); line-height: 1.5; }
@@ -1134,7 +1134,7 @@ section.block { padding-block: clamp(80px, 10vw, 136px) 0; }
 .ab-mv { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .mv { border-radius: var(--radius-xl); padding: clamp(28px, 4vw, 52px); display: grid; gap: 18px; align-content: start; min-height: 300px; }
 .mv h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.04em; }
-.mv p { margin: 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; max-width: 34em; }
+.mv p { margin: 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; max-width: 34em; text-align: justify; }
 .mv.mission { background: var(--navy); color: #FFFFFF; }
 .mv.mission p { color: rgba(255, 255, 255, .8); }
 .mv.vision { background: var(--lime); color: var(--lime-ink); }

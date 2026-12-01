@@ -12,14 +12,14 @@ import { Icon, Roll } from "./ui";
 /** `cap` is a short caption shown only on phones, where the banner artwork is too small to read. */
 type Slide = { image: string; alt: string; bg: string; copy?: boolean; cap?: { brand: string; title: string; line: string } };
 const SLIDES: Slide[] = [
-  { image: "/hero/banner-main.webp", bg: "#0E4C8F", copy: true, alt: "The full ZIYA and SYAWO range, from body mists and body washes to petroleum jelly, olive oil, toothpaste and oral spray, lined up on a stone ledge under a blue sky" },
-  { image: "/hero/banner-1.webp", bg: "#7C84A8", cap: { brand: "ZIYA · Toothpaste", title: "Whitening+ Advanced", line: "For a brighter, whiter smile." }, alt: "ZIYA Whitening+ Advanced toothpaste: a brighter, whiter smile. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-2.webp", bg: "#CBA09C", cap: { brand: "ZIYA · Toothpaste", title: "Sensitive+ Care", line: "Gentle care for sensitive teeth." }, alt: "ZIYA Sensitive+ Care toothpaste: perfect care for sensitive teeth. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-3.webp", bg: "#CDE3E7", cap: { brand: "ZIYA · Toothpaste", title: "Everyday family care", line: "Enamel Repair, Radiant Fresh and Natural Clean." }, alt: "ZIYA regular toothpaste for everyday family care, in Enamel Repair, Radiant Fresh and Natural Clean. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-4.webp", bg: "#DCE0D5", cap: { brand: "ZIYA · Oral spray", title: "ZIYA Oral Spray", line: "Cooling Menthol, Honey Fresh and Kids." }, alt: "ZIYA Oral Spray in Cooling Menthol, Honey Fresh and Kids: a fresh feeling for your mouth. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-5.webp", bg: "#E2D1BC", cap: { brand: "ZIYA · Olive oil", title: "Premium Spanish Olive Oil", line: "Softness for face, body and hair." }, alt: "ZIYA Premium Spanish Olive Oil for face, body and hair: softness in every drop. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-6.webp", bg: "#E8DDD5", cap: { brand: "SYAWO · Body wash", title: "SYAWO Body Wash", line: "Cleanse. Nourish. Refresh." }, alt: "SYAWO Body Wash in four Korean-inspired scents: cleanse, nourish, refresh. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-7.webp", bg: "#E3C8B6", cap: { brand: "SYAWO · Body mist", title: "SYAWO Body Mist", line: "New vibes, different personality." }, alt: "SYAWO Body Mist in four scents: new vibes, different personality. Halal certified, made in Malaysia" },
+  { image: "/hero/banner-main-hd.webp", bg: "#0B4A1C", copy: true, alt: "The full ZIYA and SYAWO range, from body mists and body washes to petroleum jelly, olive oil, toothpaste and oral spray, lined up on a green ledge among falling leaves" },
+  { image: "/hero/banner-1-hd.webp", bg: "#7C84A8", cap: { brand: "ZIYA · Toothpaste", title: "Whitening+ Advanced", line: "For a brighter, whiter smile." }, alt: "ZIYA Whitening+ Advanced toothpaste: a brighter, whiter smile. Halal certified, made in Malaysia" },
+  { image: "/hero/banner-2-hd.webp", bg: "#CBA09C", cap: { brand: "ZIYA · Toothpaste", title: "Sensitive+ Care", line: "Gentle care for sensitive teeth." }, alt: "ZIYA Sensitive+ Care toothpaste: perfect care for sensitive teeth. Halal certified, made in Malaysia" },
+  { image: "/hero/banner-3-hd.webp", bg: "#CDE3E7", cap: { brand: "ZIYA · Toothpaste", title: "Everyday family care", line: "Enamel Repair, Radiant Fresh and Natural Clean." }, alt: "ZIYA regular toothpaste for everyday family care, in Enamel Repair, Radiant Fresh and Natural Clean. Halal certified, made in Malaysia" },
+  { image: "/hero/banner-4-hd.webp", bg: "#DCE0D5", cap: { brand: "ZIYA · Oral spray", title: "ZIYA Oral Spray", line: "Cooling Menthol, Honey Fresh and Kids." }, alt: "ZIYA Oral Spray in Cooling Menthol, Honey Fresh and Kids: a fresh feeling for your mouth. Halal certified, made in Malaysia" },
+  { image: "/hero/banner-5-hd.webp", bg: "#E2D1BC", cap: { brand: "ZIYA · Olive oil", title: "Premium Spanish Olive Oil", line: "Softness for face, body and hair." }, alt: "ZIYA Premium Spanish Olive Oil for face, body and hair: softness in every drop. Halal certified, made in Malaysia" },
+  { image: "/hero/banner-6-hd.webp", bg: "#E8DDD5", cap: { brand: "SYAWO · Body wash", title: "SYAWO Body Wash", line: "Cleanse. Nourish. Refresh." }, alt: "SYAWO Body Wash in four Korean-inspired scents: cleanse, nourish, refresh. Halal certified, made in Malaysia" },
+  { image: "/hero/banner-7-hd.webp", bg: "#E3C8B6", cap: { brand: "SYAWO · Body mist", title: "SYAWO Body Mist", line: "New vibes, different personality." }, alt: "SYAWO Body Mist in four scents: new vibes, different personality. Halal certified, made in Malaysia" },
 ];
 const AUTOPLAY_MS = 6500;
 
@@ -151,10 +151,9 @@ export function Hero() {
             {s.copy && (
               <div className="hero3-copy">
                 <h1 className="hero3-title">
-                  AML IS THE<br />
-                  BANGLADESH PART<br />
-                  OF <span>AMLION,</span><br />
-                  <span>MALAYSIA.</span>
+                  AML BANGLADESH<br />
+                  IS THE PART OF<br />
+                  AMLION MALAYSIA.
                 </h1>
                 <p className="hero3-sub">
                   AML brings Amlion&rsquo;s <strong>32+ years</strong> of oral and personal care expertise to families across Bangladesh.

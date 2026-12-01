@@ -113,11 +113,10 @@ export const BENEFITS = [
 
 export const FAQS = [
   { q: "Is our product Halal?", a: "Yes. Our products carry the Halal mark certified by JAKIM, the Department of Islamic Development Malaysia." },
-  { q: "Where are our products made?", a: "Products sold in Bangladesh are made by AMLION Group in Malaysia for AML Consumer Care Ltd. AMLION has made oral and personal care products for more than 32 years." },
+  { q: "Where are our products made?", a: "Products are selling in Bangladesh made by AMLION Group in Malaysia for AML Consumer Care Ltd. AMLION has made Oral and Personal care products for more than 32 years." },
   { q: "What are our brands?", a: "Ziya is our oral and skin care brand, offering HALAL toothpaste, oral spray, olive oil and petroleum jelly. SYAWO is our personal care brand, offering body wash and body mist for a fresh, confident day." },
   { q: "How do I know the product is genuine?", a: "Check the brand name, the Halal mark, and the maker's name and address on the label." },
   { q: "Is it safe for children?", a: "We make HALAL products for kids under strict quality regulations, so our little ones get the best care." },
-  { q: "Can I buy AML on this website?", a: "No. AML has no online shop. You can find our products in cosmetic shops and super shops." },
 ] as const;
 
 

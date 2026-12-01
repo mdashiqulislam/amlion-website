@@ -81,7 +81,7 @@ export const GENERAL: Job = {
 export const PERKS = [
   { title: "Be Part of Something New", text: "Highlights the opportunity to build a startup together.", tone: "#DDEEFF" },
   { title: "Learn from Global Experience", text: "Connects AML with AmLion Group's heritage.", tone: "#E6F6EE" },
-  { title: "Make an Everyday Difference", text: "Communicates the purpose of an FMCG personal care business.", tone: "#FFF0D6" },
+  { title: "Make an Everyday Difference", text: "Communicates the purpose of an FMCG Business.", tone: "#FFF0D6" },
   { title: "Grow with Our Expanding Team", text: "Attracts candidates interested in future opportunities.", tone: "#ECE6FF" },
 ] as const;
 

@@ -8,7 +8,7 @@ export const COVERS: Record<NewsItem["cover"], { src: string; alt: string; pos: 
     pos: "50% 55%",
   },
   event: {
-    src: "/news/event.webp",
+    src: "/news/event-team.webp",
     alt: "The AML Consumer Care Ltd team standing together under the AML logo",
     pos: "50% 45%",
   },
@@ -48,9 +48,9 @@ export const POSTS: Post[] = [
     author: "AML Consumer Care Ltd",
     tags: ["Ziya", "Syawo", "Bangladesh", "Where to buy"],
     body: [
-      { t: "p", text: "Ziya & Syawo Is the Oral Care and personal care brands made by Amlion Group are now arriving in cosmetic shops and super shops across Bangladesh with AML Consumer Care Ltd." },
+      { t: "p", text: "Ziya & Syawo is the Oral Care and Personal Care brands made by Amlion Group arriving in All kind of General and Cosmetics Stores, Chemist Outlets, Super Stores, Ecommerce and wholesale across Bangladesh with AML Consumer Care Ltd." },
       { t: "h2", text: "Where to find AML" },
-      { t: "p", text: "AML is sold in cosmetic shops and super shops, not on this website. As stock reaches shelves, look for Ziya and Syawo packs at the shop you already use, and ask the shop owner if you cannot see them yet." },
+      { t: "p", text: "AML is selling in General and Cosmetics Stores, Chemist Outlets,Ecommerce and Super Stores. As stock reaches shelves, look for Ziya and Syawo packs at the shop you already use." },
       { t: "img", src: "/news/halal.webp", alt: "Syawo body wash, shower cream and perfume, and Ziya petroleum jelly, beside a green Halal mark", caption: "Ziya and Syawo packs, shown beside the Halal mark." },
       { t: "h2", text: "What you will find" },
       { t: "p", text: "The range covers everyday oral care, personal care, fragrance and skin care for the whole family." },
@@ -65,7 +65,7 @@ export const POSTS: Post[] = [
         ],
       },
       { t: "h2", text: "Made in Malaysia" },
-      { t: "p", text: "Products sold in Bangladesh are made by Amlion Group in Malaysia, which has made oral and personal care for more than 32 years. Amlion Group products are used in more than 30 countries, and Bangladesh is our newest market." },
+      { t: "p", text: "Products are selling in Bangladesh are made by Amlion Group in Malaysia,which has made Oral and Personal care products for more than 32 years. Amlion Group products are used in more than 30 countries,and Bangladesh is our newest market." },
       {
         t: "callout",
         title: "Check your pack",

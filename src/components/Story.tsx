@@ -29,7 +29,7 @@ export function Story() {
 
           <div className="tile reveal">
             <h3>Made in Malaysia</h3>
-            <p>Products are made by AMLION Group, Malaysia. Distributed in Bangladesh by AML Consumer Care Ltd.</p>
+            <p>Products are made by AMLION Group,Malaysia for AML Consumer Care Ltd. Bangladesh.</p>
             <div className="route" aria-hidden="true">
               <span><b>MY</b>AMLION Group</span><i />
               <span><b>BD</b>AML Consumer Care Ltd.</span>
