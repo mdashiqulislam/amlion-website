@@ -9,6 +9,7 @@ import { APPLY_REQUIREMENTS } from "@/data/careers";
 export const metadata: Metadata = {
   title: "Submit your CV | Careers | AML Consumer Care Ltd",
   description: "Send a general application to the AML Consumer Care Ltd recruitment team.",
+  openGraph: { title: "Submit your CV | Careers | AML Consumer Care Ltd", description: "Send a general application to the AML Consumer Care Ltd recruitment team." },
 };
 
 /** General application: for candidates who cannot find a suitable vacancy. */

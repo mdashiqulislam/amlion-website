@@ -6,7 +6,8 @@ import { Sprite } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Products | AML Consumer Care Ltd",
-  description: "Browse AML toothpaste, oral care, fragrance, personal care and skin care products. Find them in cosmetic shops and super shops across Bangladesh.",
+  description: "Explore our growing portfolio of oral and personal care products through our brands, ZIYA and SYAWO.",
+  openGraph: { title: "Products | AML Consumer Care Ltd", description: "Explore our growing portfolio of oral and personal care products through our brands, ZIYA and SYAWO." },
 };
 
 export default function ProductsPage() {

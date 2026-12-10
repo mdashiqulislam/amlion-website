@@ -13,7 +13,7 @@ export function Story() {
             Trusted care, <span className="soft">better life.</span>
           </h2>
           <p className="lede center">
-            <strong>AML Consumer Care Ltd.</strong> is the Bangladesh arm of AMLION Group Malaysia, a trusted manufacturer of oral and personal care products with more than 32 years of experience. Backed by AMLION&apos;s research and development, <strong>HALAL-certified</strong> and internationally recognized manufacturing standards, and a presence in over 30 countries, we bring quality, safety and innovation to everyday care for Bangladeshi families.
+            <strong>AML Consumer Care Ltd.</strong> is a Bangladesh-based consumer care company offering quality oral and personal care products. Supported by AmLion Malaysia, our strategic manufacturing partner, we leverage over 32 years of manufacturing experience, R&amp;D capabilities and internationally recognised quality standards.
           </p>
         </div>
 
@@ -31,8 +31,8 @@ export function Story() {
             <h3>Made in Malaysia</h3>
             <p>Products are made by AMLION Group,Malaysia for AML Consumer Care Ltd. Bangladesh.</p>
             <div className="route" aria-hidden="true">
-              <span><b>MY</b>AMLION Group</span><i />
-              <span><b>BD</b>AML Consumer Care Ltd.</span>
+              <span><b>MY</b>Manufacturing &amp; Innovation</span><i />
+              <span><b>BD</b>Brand Development, Marketing &amp; Distribution</span>
             </div>
           </div>
 
@@ -43,7 +43,7 @@ export function Story() {
           </div>
 
           <div className="tile white reveal">
-            <p className="quote">We keep innovating so you get better care, every day.</p>
+            <p className="quote">Advanced R&amp;D</p>
             <ul className="rd-list">
               <li>Quality formulas made for everyday use</li>
               <li>Checked against international standards</li>
@@ -70,7 +70,7 @@ export function Plant() {
     <section className="block" aria-label="Inside our factory">
       <div className="wrap plant reveal">
         <div className="copy">
-          <h2 className="h2">Clean lines. <span style={{ color: "#7FB6EE" }}>Careful checks.</span> Every batch.</h2>
+          <h2 className="h2">Manufacturing facilities of <span style={{ color: "#7FB6EE" }}>AmLion Malaysia.</span></h2>
           <p>Every tube and bottle is made by AMLION in Malaysia, with modern equipment and strict quality rules, so what reaches you is the same every time.</p>
           <div className="plant-stats"><span>Made in Malaysia</span><span>HALAL</span><span>ISO Certified</span></div>
         </div>

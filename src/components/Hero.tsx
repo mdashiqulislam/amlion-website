@@ -151,12 +151,12 @@ export function Hero() {
             {s.copy && (
               <div className="hero3-copy">
                 <h1 className="hero3-title">
-                  AML BANGLADESH<br />
-                  IS THE PART OF<br />
-                  AMLION MALAYSIA.
+                  Malaysian Expertise.<br />
+                  Trusted Care<br />
+                  for Bangladesh.
                 </h1>
                 <p className="hero3-sub">
-                  AML brings Amlion&rsquo;s <strong>32+ years</strong> of oral and personal care expertise to families across Bangladesh.
+                  Supported by AmLion Malaysia, our strategic manufacturing partner, AML brings quality, innovation and trusted everyday care to families across Bangladesh.
                 </p>
                 <a className="hero3-btn" href="#products" tabIndex={i === active ? 0 : -1}>
                   <Roll>Explore Products</Roll>

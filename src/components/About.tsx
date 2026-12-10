@@ -28,7 +28,8 @@ export function Overview() {
       <div className="wrap ab-who">
         <div>
           <h2 className="h2" id="who-h">Who we <span className="soft">are</span></h2>
-          <p className="ab-p"><strong>AML Consumer Care Ltd.</strong> is the Bangladesh arm of AMLION Group Malaysia, a trusted manufacturer of oral and personal care products with more than 32 years of experience. Backed by AMLION&apos;s research and development, <strong>HALAL-certified</strong> and internationally recognized manufacturing standards, and a presence in over 30 countries, we bring quality, safety and innovation to everyday care for Bangladeshi families.</p>
+          <p className="ab-p">AML Consumer Care is dedicated to bringing quality, innovative and accessible oral and personal care products to Bangladesh.</p>
+          <p className="ab-p">Our strategic manufacturing partner, AmLion Malaysia, supports us with over 32 years of expertise, established R&amp;D capabilities and internationally recognised manufacturing standards.</p>
         </div>
         <ul className="ab-facts">
           {OVERVIEW.facts.map((f) => (

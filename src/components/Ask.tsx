@@ -64,7 +64,7 @@ export function Ask({ asPageHeading = false }: { asPageHeading?: boolean }) {
         </div>
         <div className="copy reveal">
           <Heading className="h2">Got a question about AML?</Heading>
-          <p>Ask about a product, check a pack, or find out where to buy. A member of the AML team will reply.</p>
+          <p>Contact our team for product information, availability, consumer enquiries and retail or distribution opportunities.</p>
           <div className="direct">
             <span className="pill"><i><Icon id="i-phone" size={14} /></i>{CONTACT.phone}</span>
             <span className="pill"><i><Icon id="i-mail" size={14} /></i>{CONTACT.email}</span>

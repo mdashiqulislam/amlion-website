@@ -8,7 +8,7 @@ export function Trust() {
       <div className="wrap panel">
         <div className="sec-head reveal">
           <h2 className="h2" style={{ maxWidth: "14em" }}>Checked and certified, <span className="soft">so you don&apos;t have to wonder</span></h2>
-          <p className="lede center">Seven independent certifications cover how AML products are made, from Halal to quality to safety. Here is what each one means for you.</p>
+          <p className="lede center">Five independent certifications cover how AML products are made, from Halal to quality to safety. Here is what each one means for you.</p>
         </div>
 
         <div className="featured reveal">

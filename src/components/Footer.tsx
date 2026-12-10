@@ -13,7 +13,7 @@ function Item({ icon, children }: { icon: string; children: React.ReactNode }) {
   );
 }
 
-/** Footer from the Figma frame "Footer" (1440 x 703): four columns, a centred divider row, and a faint AML wordmark sitting on the bottom edge. */
+/** Footer from the Figma frame "Footer" (1440 x 703): three columns, a centred divider row, and a faint AML wordmark sitting on the bottom edge. */
 export function Footer() {
   return (
     <footer className="ft">
@@ -21,15 +21,8 @@ export function Footer() {
         <div className="ft-cols">
           <div className="ft-brand">
             <Image src="/footer/logo.svg" width={121} height={46} alt="AML Consumer Care Ltd" />
-            <p>Part of AMLION Group Malaysia, AML Consumer Care Ltd. brings over 32 years of global oral and personal care expertise to Bangladesh, with HALAL-certified quality you can trust.</p>
+            <p>AML Consumer Care – supported by AmLion Malaysia as its strategic manufacturing partner</p>
             <AskButton className="ft-btn" />
-          </div>
-
-          <div className="ft-col">
-            <h4>Our companies</h4>
-            <ul>
-              {CONTACT.entities.map((e) => <Item key={e} icon="building">{e}</Item>)}
-            </ul>
           </div>
 
           <div className="ft-col">

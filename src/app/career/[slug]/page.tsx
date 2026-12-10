@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const job = JOBS.find((j) => j.slug === slug);
   if (!job) return {};
-  return { title: `${job.title} | Careers | AML Consumer Care Ltd`, description: job.summary };
+  const title = `${job.title} | Careers | AML Consumer Care Ltd`;
+  return { title, description: job.summary, openGraph: { title, description: job.summary } };
 }
 
 /** Dedicated job page: everything a candidate needs, then the application form on the same page. */

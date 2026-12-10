@@ -10,7 +10,13 @@ const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "
 
 export const metadata: Metadata = {
   title: "AML Consumer Care Ltd",
-  description: "Halal-certified toothpaste and personal care by AML, made in Dhaka and now in cosmetic shops and super shops across Bangladesh.",
+  description: "AML Consumer Care Ltd. is a Bangladesh-based consumer care company offering quality oral and personal care products, supported by AmLion Malaysia, our strategic manufacturing partner.",
+  openGraph: {
+    type: "website",
+    siteName: "AML Consumer Care Ltd",
+    title: "AML Consumer Care Ltd",
+    description: "Malaysian Expertise. Trusted Care for Bangladesh. AML Consumer Care is supported by AmLion Malaysia, our strategic manufacturing partner.",
+  },
 };
 
 export const viewport: Viewport = {

@@ -7,7 +7,8 @@ import { Sprite } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Careers | AML Consumer Care Ltd",
-  description: "Join AML Consumer Care Ltd in Bangladesh. Search open roles in production, quality, sales, marketing and more, and apply online.",
+  description: "Join AML Consumer Care and be part of our journey in bringing trusted consumer brands to households across Bangladesh. Search open roles and apply online.",
+  openGraph: { title: "Careers | AML Consumer Care Ltd", description: "Join AML Consumer Care and be part of our journey in bringing trusted consumer brands to households across Bangladesh. Search open roles and apply online." },
 };
 
 export default function CareerPage() {

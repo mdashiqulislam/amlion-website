@@ -91,7 +91,7 @@ export function Products() {
 
   return (
     <section className="block" id="products" aria-labelledby="products-h">
-      <div className="wrap">
+      <div className="wrap prod-wrap">
         <div className="pr-head">
           <div>
             <h2 className="h2" id="products-h" style={{ maxWidth: "14em" }}>Care for every day, <span className="soft">for the whole family</span></h2>
@@ -130,7 +130,7 @@ export function ProductCatalog() {
       <div className="wrap">
         <header className="catalog-head">
           <h1 className="h2" id="catalog-h">Our <span className="soft">products</span></h1>
-          <p className="lede">See what is in each pack before you shop. AML is sold in cosmetic shops and super shops, not on this website.</p>
+          <p className="lede">Explore our growing portfolio of oral and personal care products through our brands, ZIYA and SYAWO.</p>
         </header>
 
         <div className="tabs" role="tablist" aria-label="Product categories">

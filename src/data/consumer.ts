@@ -5,21 +5,19 @@ export type TrustCard = { logo: string; w: number; h: number; title: string; pla
 
 export const TRUST_FEATURED = {
   logo: "halal", w: 353, h: 352,
-  title: "Halal certified by JAKIM",
-  text: "AML products carry the Halal mark certified by JAKIM, the Department of Islamic Development Malaysia, one of the most widely recognised Halal authorities. Production follows Shariah guidelines from start to finish.",
+  title: "JAKIM Halal",
+  text: "Applicable Malaysian Halal certification",
   note: "In Bangladesh, most families look for the Halal mark before they buy toothpaste or personal care. With AML, that answer is already on the pack.",
 };
 
 export const TRUST_CARDS: TrustCard[] = [
-  { logo: "iso", w: 462, h: 352, title: "ISO 9001:2015", plain: "Quality is checked at every step, so each tube and bottle matches the last." },
-  { logo: "gmp", w: 353, h: 352, title: "Good Manufacturing Practices", plain: "Made in clean, controlled conditions. AMLION Group earned GMP before Malaysia made it mandatory." },
-  { logo: "haccp", w: 233, h: 337, title: "HACCP food safety", plain: "A food-grade safety system, applied to products you put in your mouth." },
-  { logo: "brc", w: 246, h: 337, title: "British Retail Consortium", plain: "Trusted as a supplier to British retail brands, one of the strictest markets." },
-  { logo: "bsci", w: 519, h: 192, title: "BSCI", plain: "Made in factories that follow fair and safe working conditions." },
-  { logo: "kosher", w: 341, h: 340, title: "Kosher certified", plain: "Another independent check that what goes into the product is accounted for." },
+  { logo: "iso", w: 462, h: 352, title: "ISO 9001:2015", plain: "Quality management systems" },
+  { logo: "gmp", w: 353, h: 352, title: "GMP", plain: "Good Manufacturing Practices" },
+  { logo: "haccp", w: 233, h: 337, title: "HACCP", plain: "Hazard identification and control" },
+  { logo: "amfori", w: 800, h: 139, title: "amfori BSCI", plain: "Social compliance monitoring" },
 ];
 
-export const CATEGORIES = ["Oral Care", "Personal Care", "Perfume"] as const;
+export const CATEGORIES = ["Oral Care", "Personal Care", "Fragrance"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export type Product = {
@@ -79,13 +77,13 @@ export const PRODUCTS: Product[] = [
     details: BODY_WASH },
   { id: "syawo-body-wash-rich-rejuvenating", name: "SYAWO Body Wash - Rich Rejuvenating", category: "Personal Care", brand: "SYAWO", variant: "Rich Rejuvenating Body Wash", size: "300ml/1000ml", image: "syawo-body-wash-rich-rejuvenating",
     details: BODY_WASH },
-  { id: "syawo-body-mist-sensual", name: "SYAWO Body Mist - Sensual", category: "Perfume", brand: "SYAWO", variant: "Sensual Body Mist", size: "50ml", image: "syawo-body-mist-sensual",
+  { id: "syawo-body-mist-sensual", name: "SYAWO Body Mist - Sensual", category: "Fragrance", brand: "SYAWO", variant: "Sensual Body Mist", size: "50ml", image: "syawo-body-mist-sensual",
     details: BODY_MIST },
-  { id: "syawo-body-mist-sophisticated", name: "SYAWO Body Mist - Sophisticated", category: "Perfume", brand: "SYAWO", variant: "Sophisticated Body Mist", size: "50ml", image: "syawo-body-mist-sophisticated",
+  { id: "syawo-body-mist-sophisticated", name: "SYAWO Body Mist - Sophisticated", category: "Fragrance", brand: "SYAWO", variant: "Sophisticated Body Mist", size: "50ml", image: "syawo-body-mist-sophisticated",
     details: BODY_MIST },
-  { id: "syawo-body-mist-sport", name: "SYAWO Body Mist - Sport", category: "Perfume", brand: "SYAWO", variant: "Sport Body Mist", size: "50ml", image: "syawo-body-mist-sport",
+  { id: "syawo-body-mist-sport", name: "SYAWO Body Mist - Sport", category: "Fragrance", brand: "SYAWO", variant: "Sport Body Mist", size: "50ml", image: "syawo-body-mist-sport",
     details: BODY_MIST },
-  { id: "syawo-body-mist-summer", name: "SYAWO Body Mist - Summer", category: "Perfume", brand: "SYAWO", variant: "Summer Body Mist", size: "50ml", image: "syawo-body-mist-summer",
+  { id: "syawo-body-mist-summer", name: "SYAWO Body Mist - Summer", category: "Fragrance", brand: "SYAWO", variant: "Summer Body Mist", size: "50ml", image: "syawo-body-mist-summer",
     details: BODY_MIST },
 ];
 
@@ -113,7 +111,7 @@ export const BENEFITS = [
 
 export const FAQS = [
   { q: "Is our product Halal?", a: "Yes. Our products carry the Halal mark certified by JAKIM, the Department of Islamic Development Malaysia." },
-  { q: "Where are our products made?", a: "Products are selling in Bangladesh made by AMLION Group in Malaysia for AML Consumer Care Ltd. AMLION has made Oral and Personal care products for more than 32 years." },
+  { q: "Where are our products made?", a: "Our products are manufactured in Malaysia by our strategic manufacturing partner, AmLion Malaysia" },
   { q: "What are our brands?", a: "Ziya is our oral and skin care brand, offering HALAL toothpaste, oral spray, olive oil and petroleum jelly. SYAWO is our personal care brand, offering body wash and body mist for a fresh, confident day." },
   { q: "How do I know the product is genuine?", a: "Check the brand name, the Halal mark, and the maker's name and address on the label." },
   { q: "Is it safe for children?", a: "We make HALAL products for kids under strict quality regulations, so our little ones get the best care." },
@@ -126,15 +124,17 @@ export type NewsItem = {
   when: string;
   title: string;
   summary: string;
-  cover: "arrival" | "event" | "halal";
+  cover: "arrival" | "event" | "halal" | "warehouse";
+  /** True to show the card without a link, even when it has an article page. */
+  unlinked?: boolean;
 };
 
 /** SAMPLE news and events. Replace with real posts and dates from AML. Cards have no detail pages. */
 export const NEWS: NewsItem[] = [
   {
-    id: "arrival", kind: "News", when: "Coming soon", cover: "arrival",
+    id: "arrival", kind: "News", when: "Coming soon", cover: "arrival", unlinked: true,
     title: "AML products are arriving in shops across Bangladesh",
-    summary: "Look for Ziya and Syawo in cosmetic shops and super shops as stock reaches shelves near you.",
+    summary: "AML Consumer Care introduces ZIYA and SYAWO to Bangladesh, supported by AmLion Malaysia’s established manufacturing and R&D expertise.",
   },
   {
     id: "event", kind: "Event", when: "Dates to be announced", cover: "event",
@@ -145,5 +145,10 @@ export const NEWS: NewsItem[] = [
     id: "halal", kind: "News", when: "Coming soon", cover: "halal",
     title: "Why the Halal mark matters when you choose personal care",
     summary: "A short guide to what JAKIM Halal certification means for your family.",
+  },
+  {
+    id: "warehouse", kind: "News", when: "3rd December 2026", cover: "warehouse", unlinked: true,
+    title: "AML Consumer Care Ltd. Inaugurates New Warehouse in Gazipur",
+    summary: "AML Consumer Care Ltd. celebrated the inauguration of its new warehouse in Gazipur on 3rd December 2026.",
   },
 ];

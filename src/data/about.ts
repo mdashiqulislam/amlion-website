@@ -6,7 +6,7 @@ export const OVERVIEW = {
   facts: [
     { value: "32+", label: "years of AMLION Group experience in oral and personal care" },
     { value: "30+", label: "countries across 5 continents use AMLION Group products" },
-    { value: "Malaysia", label: "where products sold in Bangladesh are made" },
+    { value: "Malaysia", label: "where products selling in Bangladesh are made" },
     { value: "Halal", label: "certified by JAKIM, with ISO 9001:2015 and GMP in the group" },
   ],
 } as const;

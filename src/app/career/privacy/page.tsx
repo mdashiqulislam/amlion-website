@@ -7,6 +7,7 @@ import { Sprite } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Recruitment privacy notice | AML Consumer Care Ltd",
   description: "How AML Consumer Care Ltd uses the details candidates send when applying.",
+  openGraph: { title: "Recruitment privacy notice | AML Consumer Care Ltd", description: "How AML Consumer Care Ltd uses the details candidates send when applying." },
 };
 
 /** PLACEHOLDER page. The final notice must come from AML's legal or HR team. */

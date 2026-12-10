@@ -9,7 +9,8 @@ import { Sprite } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact us | AML Consumer Care Ltd",
-  description: "Ask AML Consumer Care Ltd about a product, check if a pack is genuine, or find out where to buy. Phone, email, office hours and address.",
+  description: "Contact AML Consumer Care Ltd for product information, availability, consumer enquiries and retail or distribution opportunities. Phone, email, office hours and address.",
+  openGraph: { title: "Contact us | AML Consumer Care Ltd", description: "Contact AML Consumer Care Ltd for product information, availability, consumer enquiries and retail or distribution opportunities. Phone, email, office hours and address." },
 };
 
 export default function ContactPage() {

@@ -17,6 +17,11 @@ export const COVERS: Record<NewsItem["cover"], { src: string; alt: string; pos: 
     alt: "A gold Halal certified seal on a dark green background",
     pos: "50% 50%",
   },
+  warehouse: {
+    src: "/news/warehouse-inauguration.jpg",
+    alt: "The AML Consumer Care Ltd warehouse in Gazipur with green and white balloons, and a ribbon cutting at the inauguration",
+    pos: "50% 50%",
+  },
 };
 
 /**

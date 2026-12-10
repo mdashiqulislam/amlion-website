@@ -11,8 +11,7 @@ export function CareerHero() {
         <div className="copy">
           <h1 id="career-h1">Your Next Chapter <span>Starts Here.</span></h1>
           <p className="career-lede">
-            At AML Consumer Care Ltd., part of Amlion Group Malaysia, we create quality care for Bangladeshi families.
-            Join our growing team and build a career with purpose.
+            Join AML Consumer Care and be part of our journey in bringing trusted consumer brands to households across Bangladesh.
           </p>
           <div className="career-actions">
             <a className="btn btn-lime btn-xl" href="#roles"><Roll>Explore open roles</Roll><span className="arrow"><Icon id="i-arrow" /></span></a>

@@ -7,7 +7,7 @@ import { useIsPhone } from "./useIsPhone";
 
 const tel = CONTACT.phone.replace(/[^+\d]/g, "");
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address.join(" "))}`;
-const COMPANY_TAGS = ["Oral care", "Personal care", "Retail"];
+const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(CONTACT.address.join(" "))}&output=embed`;
 
 /** Office hours are Sun to Thu, 9am to 6pm in Bangladesh (BST, UTC+6). */
 function isOpenNow(d = new Date()) {
@@ -94,13 +94,16 @@ export function ContactInfo() {
             </p>
           </div>
 
-          {/* Visit: address over a drawn street grid with a pulsing pin */}
+          {/* Visit: Google Map of the head office, with the address and directions below */}
           <div className="reach-visit reveal">
-            <div className="reach-map" aria-hidden="true">
-              <span className="reach-road r1" />
-              <span className="reach-road r2" />
-              <span className="reach-road r3" />
-              <span className="reach-pin"><i /></span>
+            <div className="reach-embed">
+              <iframe
+                src={mapEmbed}
+                title="AML head office on Google Maps"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
             <div className="reach-visit-body">
               <p className="reach-label">Headquarters</p>
@@ -109,20 +112,6 @@ export function ContactInfo() {
                 Get directions <Icon id="i-arrow" size={14} />
               </a>
             </div>
-          </div>
-
-          {/* The companies behind AML */}
-          <div className="reach-co reveal">
-            <p className="reach-label">Our companies</p>
-            <ol>
-              {CONTACT.entities.map((e, i) => (
-                <li key={e}>
-                  <span className="reach-no">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="reach-co-name">{e}</span>
-                  {COMPANY_TAGS[i] && <span className="reach-tag">{COMPANY_TAGS[i]}</span>}
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </div>

@@ -91,7 +91,7 @@ export function ExportMarket() {
       <div className="wrap">
         <div className="sec-head split reveal">
           <div style={{ display: "grid", gap: 18 }}>
-            <h2 className="h2" style={{ maxWidth: "13em" }}>Trusted in 30+ countries. <span className="soft">Now in Bangladesh.</span></h2>
+            <h2 className="h2" style={{ maxWidth: "13em" }}>International manufacturing reach <span className="soft">of AmLion Malaysia.</span></h2>
           </div>
           <p className="lede">AMLION Group products are used in more than 30 countries across 5 continents. Bangladesh is our newest home.</p>
         </div>
