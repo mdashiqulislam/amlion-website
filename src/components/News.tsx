@@ -28,8 +28,10 @@ export function NewsCard({ n }: { n: NewsItem }) {
           <span className={`nc-tag ${n.kind === "Event" ? "ev" : ""}`}>{n.kind}</span>
           <span className="nc-when">{n.when}</span>
         </div>
-        <h3>{linked ? <Link href={`/news/${n.id}`} className="nc-link">{n.title}</Link> : n.title}</h3>
-        <p>{n.summary}</p>
+        <div className="nc-content">
+          <h3>{linked ? <Link href={`/news/${n.id}`} className="nc-link">{n.title}</Link> : n.title}</h3>
+          <p>{n.summary}</p>
+        </div>
         {linked && <span className="nc-more" aria-hidden="true">Read article <i><Icon id="i-arrow" size={14} /></i></span>}
       </div>
     </article>

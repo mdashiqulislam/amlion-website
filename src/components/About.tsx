@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BELIEF, BOARD, MISSION, OVERVIEW, TEAM, VISION } from "@/data/about";
+import { BELIEF, MISSION, OVERVIEW, TEAM, VISION } from "@/data/about";
 import type { Person } from "@/data/about";
 import { Icon, Roll } from "./ui";
 
@@ -10,7 +10,7 @@ export function AboutHero() {
       <div className="wrap career-hero about-hero">
         <div className="copy">
           <h1 id="about-h1">Built on Smiles. <span>Grown With Care.</span></h1>
-          <p className="career-lede">Part of AMLION Group Malaysia, AML Consumer Care Ltd. brings over 32 years of global oral and personal care expertise to Bangladesh, with <strong>HALAL-certified</strong> quality you can trust.</p>
+          <p className="career-lede">Supported by AMLION Group Malaysia, AML Consumer Care Ltd. brings over 32 years of global oral and personal care expertise to Bangladesh, with <strong>HALAL-certified</strong> quality you can trust.</p>
         </div>
         <div className="career-photos" aria-hidden="true">
           <figure className="cp a"><Image src="/factory/packing.webp" alt="" fill priority quality={90} sizes="(max-width: 900px) 70vw, 400px" /></figure>
@@ -84,7 +84,7 @@ function Initials() {
   );
 }
 
-function PeopleGrid({ people, id, title, lede, cols }: { people: Person[]; id: string; title: React.ReactNode; lede: string; cols: 2 | 3 | 4 }) {
+function PeopleGrid({ people, id, title, lede, cols = 3, tiered = false }: { people: Person[]; id: string; title: React.ReactNode; lede: string; cols?: 2 | 3 | 4; tiered?: boolean }) {
   return (
     <section className="block" id={id} aria-labelledby={`${id}-h`}>
       <div className="wrap">
@@ -92,7 +92,7 @@ function PeopleGrid({ people, id, title, lede, cols }: { people: Person[]; id: s
           <h2 className="h2" id={`${id}-h`}>{title}</h2>
           <p className="lede center">{lede}</p>
         </div>
-        <ul className={`people cols-${cols}`}>
+        <ul className={`people ${tiered ? "tiered" : `cols-${cols}`}`}>
           {people.map((p, i) => (
             <li key={`${p.name}-${i}`} className="person">
               <div className={`person-photo${p.photo ? "" : " empty"}`}>
@@ -108,12 +108,8 @@ function PeopleGrid({ people, id, title, lede, cols }: { people: Person[]; id: s
   );
 }
 
-export function Board() {
-  return <PeopleGrid id="board" cols={2} people={BOARD} title={<>Board of <span className="soft">Directors</span></>} lede="The people who guide AML Consumer Care Ltd." />;
-}
-
 export function LeadingTeam() {
-  return <PeopleGrid id="team" cols={3} people={TEAM} title={<>Our leading <span className="soft">team</span></>} lede="The people who run AML day to day." />;
+  return <PeopleGrid id="team" tiered people={TEAM} title={<>Our leading <span className="soft">team</span></>} lede="The people who run AML day to day." />;
 }
 
 export function AboutCta() {

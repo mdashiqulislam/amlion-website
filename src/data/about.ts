@@ -27,13 +27,9 @@ export const BELIEF = {
 
 export type Person = { name: string; role: string; photo?: string };
 
-/** Board and leading team from the client's About feedback, in the order given. Portraits are 5:6 photos in /public/team. */
+/** Leading team from the client's About feedback, in the order given. Portraits are 5:6 photos in /public/team.
+ *  Order sets the hierarchy: the first person (CEO) sits alone on the top row, the next two share the second row, the rest follow in rows of three. */
 const photo = (slug: string) => `/team/${slug}.webp`;
-
-export const BOARD: Person[] = [
-  { name: "Koek Yee Chuan", role: "Director", photo: photo("koek-yee-chuan") },
-  { name: "Anisur Rahman", role: "Director", photo: photo("anisur-rahman") },
-];
 
 export const TEAM: Person[] = [
   { name: "Anisur Rahman", role: "CEO", photo: photo("anisur-rahman") },
