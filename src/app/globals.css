@@ -1383,3 +1383,284 @@ a.reach-line:hover .arrow { transform: rotate(45deg); background: var(--cta); }
   .reach-line-text strong { font-size: clamp(16px, 4.6vw, 22px); overflow-wrap: normal; }
 }
 @media (max-width: 400px) { .reach-ic { display: none; } .reach-line { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* ==========================================================================
+   Mobile benchmark (phones, up to 720px): Figma "Mobile / Landing page — 375", AML file.
+   Text styles follow the Figma "Mobile/" text styles one to one; spacing and corners are the frame's own values.
+   Keep this block last so it wins over the earlier rules of the same weight.
+   ========================================================================== */
+@media (max-width: 720px) {
+  /* ---------- Text styles ---------- */
+  /* Line heights are whole pixels, as Figma rounds them (e.g. 15 x 155% = 23.25 shows as 23), so the page lands on the frame exactly. */
+
+  /* Mobile/Heading/Section title: Plus Jakarta Sans SemiBold 28 / 120% / 0 */
+  .h2, .cta .h2 { font-size: 28px; font-weight: 600; line-height: 34px; letter-spacing: 0; text-wrap: wrap; }
+
+  /* Mobile/Heading/Stat: Plus Jakarta Sans Medium 36 / 120% / 0 */
+  .tile .stat { font-size: 36px !important; font-weight: 500; line-height: 43px; letter-spacing: 0; } /* !important beats the 64px set inline in Story.tsx for desktop */
+  .tile .stat small { font-size: 1em; letter-spacing: 0; }
+
+  /* Mobile/Heading/Hero: Inter Bold 16 / 120% / 2% */
+  .hero3-title { font-family: var(--font-inter); font-size: 16px; font-weight: 700; line-height: 19px; letter-spacing: .02em; }
+
+  /* Mobile/Title/Card title L: Plus Jakarta Sans SemiBold 20 / 130% / -2% */
+  .tile h3, .tile .quote, .featured h3, .why-card h3, .form h3 {
+    font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 26px; letter-spacing: -0.02em;
+  }
+
+  /* Mobile/Title/Card title: Plus Jakarta Sans SemiBold 18 / 130% / -2% */
+  .cert h3, .pc-name, .check-title, .callout b, .faq-item summary, .nc-body h3 {
+    font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 23px; letter-spacing: -0.02em; text-wrap: wrap;
+  }
+
+  /* Mobile/Body/Lede: Plus Jakarta Sans Regular 17 / 155% (bold words use Mobile/Body/Lede strong, 700) */
+  .lede, .plant .copy > p, .cta .copy > p { font-size: 17px; font-weight: 400; line-height: 26px; letter-spacing: 0; }
+
+  /* Mobile/Body/Input: Plus Jakarta Sans Regular 16 / 155% (16 keeps iOS from zooming into the field) */
+  .field input, .field select, .field textarea { font-size: 16px; line-height: 25px; }
+
+  /* Mobile/Body/Card body: Plus Jakarta Sans Regular 15 / 155% */
+  .tile p, .rd-list li, .featured p, .bd-note, .check-text, .check-cta p, .why-card p, .faq-item p, .nc-body p, .ft-brand p, .ft-col li {
+    font-size: 15px; font-weight: 400; line-height: 23px; letter-spacing: 0;
+  }
+
+  /* Mobile/Body/Small: Plus Jakarta Sans Regular 14 / 155% */
+  .tile.lime p, .tile.photo .overlay p, .co-list li, .cert p, .plant-stats span, .callout span, .direct .pill {
+    font-size: 14px; font-weight: 400; line-height: 22px;
+  }
+
+  /* Mobile/Caption/Caption: Plus Jakarta Sans Regular 13 / 155% */
+  .route span, .gv-note, .form .fine, .ft-bar { font-size: 13px; font-weight: 400; line-height: 20px; }
+
+  /* Mobile/Caption/Caption strong: Plus Jakarta Sans SemiBold 13 / 155% */
+  .field label, .field .lbl, .proof { font-size: 13px; font-weight: 600; line-height: 20px; }
+
+  /* Mobile/Caption/Label: DM Mono Regular 12 / 155% / 14%, uppercase */
+  .label, .tile.photo .badge, .bd-note b, .ph figcaption, .pc-tag, .nc-tag, .nc-when, .ft-col h4 {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 400; line-height: 19px; letter-spacing: .14em; text-transform: uppercase;
+  }
+  /* the map is drawn at 0.64 of its 1000-unit viewBox on phones: 18.75 units show as 12px */
+  .map text { font-size: 18.75px; letter-spacing: .14em; }
+
+  /* Mobile/Caption/Number: DM Mono Regular 14 / 155% */
+  .gv-pin, .check .num, .why-n { font-family: var(--font-mono); font-size: 14px; font-weight: 400; line-height: 22px; }
+
+  /* Mobile/Caption/Country code: DM Mono Medium 18 / 155% / 8% */
+  .route span b { font-family: var(--font-mono); font-size: 18px; font-weight: 500; line-height: 28px; letter-spacing: .08em; }
+
+  /* Mobile/Button/Button: DM Mono Medium 13 / 130% / 16%, uppercase */
+  .btn, .float-nav .btn, .ft-btn { font-size: 13px; font-weight: 500; line-height: 17px; letter-spacing: .16em; }
+
+  /* Mobile/Button/Hero button: DM Mono Medium 10 / 130% / 14%, uppercase */
+  .hero3-btn { font-size: 10px; line-height: 13px; letter-spacing: .14em; }
+  /* CSS adds letter spacing after the last letter too, Figma does not: pull it back so buttons are as wide as the frame's */
+  .btn .roll, .ft-btn .roll { margin-right: -.16em; }
+  .hero3-btn .roll { margin-right: -.14em; }
+
+  /* ---------- Shared layout ---------- */
+  section.block { padding-top: 64px; }
+  /* section heading: title, 16, body; left aligned (Why and FAQ stay centred in the frame) */
+  .sec-head { gap: 16px; justify-items: start; text-align: left; }
+  .sec-head .center { margin-inline: 0; text-align: left; }
+  #why .sec-head, #faq .sec-head { justify-items: center; text-align: center; }
+  .pr-head > div { gap: 16px; }
+  .ft { margin-top: 64px; }
+
+  /* ---------- Hero: banner cards at 332 x 145, the next one peeking in ---------- */
+  .hero3-track { padding-top: 16px; }
+  .hero3-slide { flex-basis: calc(100% - 11px); aspect-ratio: 332 / 145; height: auto; border-radius: 16px; }
+  .hero3-slide--copy .hero3-img, .hero3-slide--banner .hero3-img { inset: 0 !important; height: 100% !important; object-fit: cover; object-position: 50% 50%; }
+  .hero3-slide--copy::after { inset: 0; height: auto; background: linear-gradient(90deg, rgba(6, 52, 20, .96) 24%, rgba(6, 52, 20, 0) 75%); }
+  .hero3-copy { position: absolute; inset: 0; justify-content: center; padding: 0 16px; }
+  .hero3-sub, .hero3-cap { display: none; }
+  .hero3-btn { margin-top: 24px; height: 34px; gap: 8px; padding: 3px 3px 3px 14px; }
+  .hero3-btn .arrow { width: 28px; height: 28px; }
+  .hero3-btn .arrow svg { width: 12px; height: 12px; }
+  .hero3-dots { margin-top: 16px; gap: 4px; padding: 4px 7px; }
+  .hero3-dots button { width: 6px; height: 6px; }
+
+  /* ---------- Story ---------- */
+  .tile { border-radius: 16px; }
+  .tile.photo { min-height: 278px; }
+  .tile.photo::after { display: none; }
+  .tile.photo .overlay { border-radius: 12px; }
+  .tile .quote { color: var(--ink); }
+  .route span { border-radius: 12px; }
+  .co-list li { padding: 11px 15px; } /* 44 tall: the 1px edge sits inside the frame's 10 / 14 padding */
+
+  /* ---------- Trust ---------- */
+  .panel { border-radius: 16px; padding: 28px 16px 16px; }
+  .featured { border-radius: 12px; }
+  .bd-note { border-radius: 8px; }
+  .cert { border-radius: 12px; }
+
+  /* ---------- Plant ---------- */
+  .plant { padding: 32px 16px; border-radius: 16px; gap: 24px; }
+  .plant .copy { gap: 16px; }
+  .plant-stats { margin-top: 2px; }
+  .ph { border-radius: 12px; }
+  .proof.p2 { left: auto; right: -13px; top: 205px; }
+
+  /* ---------- Products ---------- */
+  .pc { height: 377px; border-radius: 16px; }
+  .pc-img { height: 260px; padding: 20px 16px; }
+  .pc-img img { height: 180px; }
+  .pc-body { height: 117px; padding: 20px 16px; }
+
+  /* ---------- Genuine ---------- */
+  .gv, .check, .check-cta { border-radius: 16px; }
+  .gv-note { margin-top: 9px; } /* the pack card is 405 tall in the frame */
+
+  /* ---------- Why ---------- */
+  .why-card { border-radius: 16px; }
+
+  /* ---------- Export ---------- */
+  .map-card { border-radius: 16px; }
+  .callout { border-radius: 12px; }
+
+  /* ---------- FAQ ---------- */
+  .faq-item { border-radius: 16px; }
+
+  /* ---------- Ask ---------- */
+  .cta { border-radius: 16px; }
+  .cta .copy { gap: 16px; }
+  .direct { margin-top: 10px; }
+  .form { border-radius: 12px; }
+  .field input, .field select, .field textarea { border-width: 1px; }
+  .field select { padding-left: 18px; }
+  .field textarea { height: 100px; min-height: 100px; }
+
+  /* ---------- News: heading, 32, cards, 32, arrows ---------- */
+  .news-wrap { display: flex; flex-direction: column; gap: 32px; }
+  .news-top { display: contents; }
+  .nrail { order: 1; }
+  .news-nav { order: 2; }
+  .nc { border-radius: 16px; }
+
+  /* ---------- Footer ---------- */
+  .ft-addr { margin-top: 0; }
+  .ft-brand img { width: 121px; height: 47px; object-fit: contain; }
+}
+
+/* ==========================================================================
+   Mobile benchmark, inner pages (About, Careers, job, apply, privacy, Contact, Products, News article).
+   Same Figma "Mobile/" styles as the landing page, mapped to the nearest landing element:
+   page titles = Section title, card titles = Card title L / Card title, body = Lede / Card body,
+   pills = Caption strong (like the Plant badges), facts labels = Label. Corners: 16, 12 when nested in a panel.
+   ========================================================================== */
+@media (max-width: 720px) {
+  :root { --radius-xl: 16px; --radius-l: 16px; --radius-m: 16px; }
+
+  /* ---------- Text styles ---------- */
+
+  /* Mobile/Heading/Section title: 28 / 120% / 0, SemiBold */
+  .career-hero h1, .job-head h1, .catalog-head h1, .art-head h1, .cv-band .h2, .ab-belief h2,
+  .job-main h2, .apply-section h2, .art-body h2, .reach-big {
+    font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 34px; letter-spacing: 0; text-wrap: balance; /* no word left alone on the last line */
+  }
+  .art-cta h2 { font-size: 28px !important; font-weight: 600; line-height: 34px; letter-spacing: 0; }
+
+  /* Mobile/Heading/Stat: 36 / 120% / 0, Medium */
+  .ab-facts b { font-size: 36px; font-weight: 500; line-height: 43px; letter-spacing: 0; }
+
+  /* Mobile/Title/Card title L: 20 / 130% / -2%, SemiBold */
+  .perk h3, .step h3, .ab-belief h3, .art-callout b, .apply-done h3, .jc-title, .mv h2, .job-side.apply-side h2 {
+    font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 26px; letter-spacing: -0.02em;
+  }
+  .art-quote p { font-size: 20px !important; font-weight: 600 !important; line-height: 26px !important; letter-spacing: -0.02em; }
+
+  /* Mobile/Title/Card title: 18 / 130% / -2%, SemiBold */
+  .person h3, .reach-line-text strong {
+    font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 23px; letter-spacing: -0.02em;
+  }
+
+  /* Mobile/Body/Lede: 17 / 155% */
+  .career-lede, .job-head p, .art-lede, .ab-p, .ab-belief > p, .art-body p, .art-body .ticks li, .job-main p, .ticks li,
+  .apply-section p, .cv-band p, .reach-visit address, .catalog-head .lede {
+    font-size: 17px; font-weight: 400; line-height: 26px; letter-spacing: 0;
+  }
+  .art-cta p { font-size: 17px !important; line-height: 26px; }
+
+  /* Mobile/Body/Card body: 15 / 155% */
+  .perk p, .step p, .ab-belief li span, .mv p, .jc-sum, .ben li, .reach-hours, .art-by, .perks-note, .career-hint {
+    font-size: 15px; font-weight: 400; line-height: 23px; letter-spacing: 0;
+  }
+  .art-callout p { font-size: 15px !important; line-height: 23px !important; }
+  /* the same size for values and links that stay bold, as Lede strong does */
+  .jc-facts dd, .job-facts dd, .reach-dir, .jc-go, .jc-deadline, .art-callout .u { font-size: 15px; line-height: 23px; letter-spacing: 0; }
+  .jc-facts dd { font-weight: 600; }
+
+  /* Mobile/Body/Small: 14 / 155% */
+  .person p, .ab-facts span, .step .expect, .ben em, .art-tags li, .crumbs, .jc-dates, .job-facts dt, .art-fig figcaption, .reach-line-text small {
+    font-size: 14px; font-weight: 400; line-height: 22px; letter-spacing: 0;
+  }
+
+  /* Mobile/Caption/Caption: 13 / 155% */
+  .job-main .ph-note, .apply-section .ph-note { line-height: 22px; } /* Small 14: its size is set with !important above, the paragraph rule would give it 26 */
+  .apply .fine, .drop-empty small, .drop-file small, .job-next small, .apply-bar span, .field label small { font-size: 13px; font-weight: 400; line-height: 20px; }
+
+  /* Mobile/Caption/Caption strong: 13 / 155%, SemiBold (form labels, and pills like the Plant badges) */
+  .apply .field label, .apply .field .lbl, .jobs-tools .lbl, .apply .fine a, .drop-empty b,
+  .tabs button, .depts button, .share button, .reach-status, .jc-type {
+    font-size: 13px; font-weight: 600; line-height: 20px; letter-spacing: 0;
+  }
+
+  /* Mobile/Caption/Label: DM Mono 12 / 155% / 14%, uppercase */
+  .art-meta, .jc-dept, .jc-facts dt, .count, .step .expect b, .reach-label, .reach-hours span, .depts .n, .art-side nav h2 {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 400; line-height: 19px; letter-spacing: .14em; text-transform: uppercase;
+  }
+
+  /* Mobile/Caption/Number: DM Mono 14 / 155% */
+  .step .num { font-size: 14px; font-weight: 400; line-height: 22px; letter-spacing: 0; }
+
+  /* Mobile/Button/Button: DM Mono Medium 13 / 130% / 16%, 52 tall like "See all" and "Send question" */
+  .career-actions .btn-xl, .career-actions .btn-2nd, .apply-bar .btn { --h: 52px; font-size: 13px; letter-spacing: .16em; }
+  .career-actions .btn-xl { padding: 0 5px 0 22px; }
+  .career-actions .btn-xl .arrow { width: 44px !important; height: 44px !important; }
+  .career-actions .btn-2nd { padding: 0 22px; }
+  /* the sticky apply bar: the deadline and a 13px button do not fit on one 375 row, so the deadline sits on its own line above a full-width button */
+  .apply-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .apply-bar > span { text-align: center; }
+  .apply-bar b { display: inline; }
+  .apply-bar .btn { flex: none; width: 100%; max-width: none; padding: 0 5px 0 22px; }
+  .job-page { padding-bottom: 120px; }
+
+  /* Mobile/Body/Input: 16, fields 48 tall with a 1px edge */
+  .search input, .sel select { height: 48px; border-width: 1px; font-size: 16px; }
+
+  /* ---------- Spacing and corners ---------- */
+  /* panels: 32 / 16 like the Plant panel; photos and cards inside a panel take 12 */
+  .career-hero, .cv-band, .apply-section, .art-cta, .ab-belief, .reach-talk { padding: 32px 16px; }
+  .cp, .ab-belief li, .apply-section .apply-side { border-radius: 12px; }
+  .drop { border-radius: 14px; } /* same as the fields beside it */
+  /* cards: 26 like the Story and Why cards; the form card and stat cards 20 */
+  .perk, .step, .jc, .job-side, .mv, .art-callout, .reach-visit-body { padding: 26px; }
+  .job-side.apply-side, .ab-belief li, .ab-facts li { padding: 20px; }
+  .ab-facts li { gap: 4px; }
+  .ab-belief li { gap: 8px; }
+  /* number, 10, title, 10, text: as in the Why cards */
+  .perk, .step { gap: 10px; }
+  .perk-n, .step .num { margin-bottom: 0; }
+  .mv { gap: 14px; }
+  .mv p { text-align: left; }
+  /* title, 16, body */
+  .career-hero .copy, .art-head, .catalog-head, .ab-belief { gap: 16px; }
+  .career-actions { margin-top: 8px; } /* 24 from the text, as in the hero banner */
+  .ab-p { margin-top: 16px; }
+  .cv-band p { margin-top: 16px; }
+  .art-cta p { margin-top: 16px !important; }
+  .job-main h2, .apply-section h2 { margin-bottom: 16px; }
+  .art-body { gap: 16px; }
+  .art-body h2 { margin-top: 16px; }
+  /* heading to content 40, cards 16 apart */
+  .ab-who { gap: 40px; }
+  .ab-facts, .ab-belief ul { gap: 16px; }
+  .ab-facts { grid-template-columns: minmax(0, 1fr); } /* "Malaysia" at Stat 36 is wider than half the page: full width, like the landing stat cards */
+  .ab-belief ul { margin-top: 8px; }
+  .art-tags li { padding: 8px 14px; }
+  /* page heads sit left like the landing headings; "why" and FAQ stay centred, ledes with them */
+  .catalog-head { justify-items: start; text-align: left; margin-bottom: 24px; }
+  .catalog-head .lede { margin-inline: 0; }
+  .catalog .tabs { justify-content: flex-start; margin-bottom: 40px; }
+  #why .sec-head .center, #faq .sec-head .center { margin-inline: auto; text-align: center; }
+}
