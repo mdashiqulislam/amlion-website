@@ -4,41 +4,32 @@ import { Article } from "@/components/Article";
 import { Footer } from "@/components/Footer";
 import { FloatNav } from "@/components/Nav";
 import { Sprite } from "@/components/ui";
-import { NEWS } from "@/data/consumer";
-import { COVERS, POSTS } from "@/data/news";
+import { getNewsArticle, getSiteConfig } from "@/lib/cms";
 
-export function generateStaticParams() {
-  return POSTS.map((p) => ({ slug: p.slug }));
-}
-
-const find = (slug: string) => {
-  const post = POSTS.find((p) => p.slug === slug);
-  const item = NEWS.find((n) => n.id === slug);
-  return post && item ? { post, item } : null;
-};
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const hit = find((await params).slug);
+  const hit = await getNewsArticle((await params).slug);
   if (!hit) return {};
-  const { item } = hit;
+  const { article } = hit;
   return {
-    title: `${item.title} | AML Consumer Care Ltd`,
-    description: item.summary,
-    openGraph: { title: item.title, description: item.summary, images: [COVERS[item.cover].src], type: "article" },
+    title: `${article.title} | AML Consumer Care Ltd`,
+    description: article.summary,
+    openGraph: { title: article.title, description: article.summary, images: [article.coverSrc], type: "article" },
   };
 }
 
-/** One page for every article. The content comes from POSTS and NEWS, the layout from the Article template. */
+/** One page for every article. Content comes from MySQL (with static fallback), layout from the Article template. */
 export default async function NewsArticlePage({ params }: { params: Promise<{ slug: string }> }) {
-  const hit = find((await params).slug);
+  const [hit, site] = await Promise.all([getNewsArticle((await params).slug), getSiteConfig()]);
   if (!hit) notFound();
   return (
     <>
       <Sprite />
       <FloatNav />
       <div className="page career">
-        <Article item={hit.item} post={hit.post} />
-        <Footer />
+        <Article article={hit.article} more={hit.more} />
+        <Footer contact={site.contact} tagline={site.footer.tagline} credit={site.footer.credit} />
       </div>
     </>
   );

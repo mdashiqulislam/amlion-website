@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CONTACT } from "@/data/content";
+import type { SiteContactDTO } from "@/lib/cms";
 import { Icon, Roll } from "./ui";
 import { useIsPhone } from "./useIsPhone";
 
@@ -54,19 +55,23 @@ function ReachLine({ href, icon, label, value, phone }: { href: string; icon: st
 }
 
 /** Footer "Ask us" button with the phone number. On phones it calls the number; on computers it opens the question form on /contact. */
-export function AskButton({ className }: { className: string }) {
-  const phone = useIsPhone();
+export function AskButton({ className, phone: phoneNumber = CONTACT.phone }: { className: string; phone?: string }) {
+  const isPhone = useIsPhone();
+  const cleanTel = phoneNumber.replace(/[^+\d]/g, "");
   return (
-    <a className={className} href={phone ? `tel:${tel}` : "/contact"}>
-      <Roll>{`Ask us: ${CONTACT.phone}`}</Roll>
+    <a className={className} href={isPhone ? `tel:${cleanTel}` : "/contact"}>
+      <Roll>{`Ask us: ${phoneNumber}`}</Roll>
       <span className="arrow"><Icon id="i-arrow" /></span>
     </a>
   );
 }
 
 /** Every way to reach AML in one place, under the question form on /contact. */
-export function ContactInfo() {
+export function ContactInfo({ contact = CONTACT }: { contact?: SiteContactDTO }) {
   const phone = useIsPhone();
+  const cleanTel = contact.phone.replace(/[^+\d]/g, "");
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address.join(" "))}`;
+  const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(contact.address.join(" "))}&output=embed`;
   return (
     <section className="block" aria-labelledby="reach-h">
       <div className="wrap">
@@ -85,12 +90,12 @@ export function ContactInfo() {
             </div>
             <p className="reach-big">Real people.<br /><span>Real answers.</span></p>
 
-            <ReachLine phone={phone} href={`tel:${tel}`} icon="i-phone" label="Call us" value={CONTACT.phone} />
-            <ReachLine phone={phone} href={`mailto:${CONTACT.email}`} icon="i-mail" label="Email us" value={CONTACT.email} />
+            <ReachLine phone={phone} href={`tel:${cleanTel}`} icon="i-phone" label="Call us" value={contact.phone} />
+            <ReachLine phone={phone} href={`mailto:${contact.email}`} icon="i-mail" label="Email us" value={contact.email} />
 
             <p className="reach-hours">
               <span>Office hours</span>
-              {CONTACT.hours}
+              {contact.hours}
             </p>
           </div>
 
@@ -98,7 +103,7 @@ export function ContactInfo() {
           <div className="reach-visit reveal">
             <div className="reach-embed">
               <iframe
-                src={mapEmbed}
+                src={mapEmbedUrl}
                 title="AML head office on Google Maps"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -107,8 +112,8 @@ export function ContactInfo() {
             </div>
             <div className="reach-visit-body">
               <p className="reach-label">Headquarters</p>
-              <address>{CONTACT.address.map((l) => <span key={l}>{l}</span>)}</address>
-              <a className="reach-dir" href={maps} target="_blank" rel="noopener noreferrer">
+              <address>{contact.address.map((l) => <span key={l}>{l}</span>)}</address>
+              <a className="reach-dir" href={mapsUrl} target="_blank" rel="noopener noreferrer">
                 Get directions <Icon id="i-arrow" size={14} />
               </a>
             </div>

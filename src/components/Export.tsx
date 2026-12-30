@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { COUNTRIES, HQ, LAND } from "@/data/content";
-import { CountUp } from "./Effects";
+import type { Country } from "@/data/content";
 
 const W = 1000, H = 375, LAT0 = 75, LAT1 = -60;
 const px = (lon: number) => ((lon + 180) / 360) * W;
@@ -10,7 +10,7 @@ const py = (lat: number) => ((LAT0 - lat) / (LAT0 - LAT1)) * H;
 
 type Tip = { name: string; code: string; x: number; y: number } | null;
 
-function MapCard() {
+function MapCard({ countries, hq }: { countries: Country[]; hq: { lat: number; lon: number } }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
   const [tip, setTip] = useState<Tip>(null);
@@ -25,14 +25,14 @@ function MapCard() {
     return out;
   }, []);
 
-  const hx = px(HQ.lon), hy = py(HQ.lat);
+  const hx = px(hq.lon), hy = py(hq.lat);
 
   const show = (code: string | null) => {
     setActive(code);
     if (!code) { setTip(null); return; }
     const card = cardRef.current;
     const pin = card?.querySelector<SVGCircleElement>(`.pin[data-c="${code}"]`);
-    const c = COUNTRIES.find((x) => x.code === code);
+    const c = countries.find((x) => x.code === code);
     if (!card || !pin || !c) return;
     const r = pin.getBoundingClientRect(), cr = card.getBoundingClientRect();
     setTip({ name: c.name, code: c.code, x: r.left + r.width / 2 - cr.left, y: r.top - cr.top });
@@ -55,12 +55,12 @@ function MapCard() {
           onPointerOver={(e) => { const p = (e.target as Element).closest(".pin"); if (p) show(p.getAttribute("data-c")); }}
           onPointerOut={(e) => { if ((e.target as Element).closest(".pin")) show(null); }}>
           {dots.map((d, i) => <circle key={i} className="land" cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r="2.1" />)}
-          {COUNTRIES.map((c) => {
+          {countries.map((c) => {
             const x = px(c.lon), y = py(c.lat);
             const mx = (hx + x) / 2, my = Math.min(hy, y) - Math.abs(hx - x) * 0.22 - 20;
             return <path key={c.code} className={`arc${c.code === "BD" ? " bd" : ""}`} d={`M${hx.toFixed(1)} ${hy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`} />;
           })}
-          {COUNTRIES.map((c) => {
+          {countries.map((c) => {
             const bd = c.code === "BD";
             const x = px(c.lon), y = py(c.lat);
             return (
@@ -85,7 +85,13 @@ function MapCard() {
   );
 }
 
-export function ExportMarket() {
+export function ExportMarket({
+  countries = COUNTRIES,
+  hq = HQ,
+}: {
+  countries?: Country[];
+  hq?: { lat: number; lon: number };
+}) {
   return (
     <section className="block" id="export">
       <div className="wrap">
@@ -97,7 +103,7 @@ export function ExportMarket() {
         </div>
 
         <div className="export-grid">
-          <MapCard />
+          <MapCard countries={countries} hq={hq} />
         </div>
       </div>
     </section>

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { DEPARTMENTS, JOBS } from "@/data/careers";
-import type { Job } from "@/data/careers";
+import { JOBS } from "@/data/careers";
+import type { JobDTO } from "@/lib/cms";
 import { Icon } from "./ui";
 
 /**
@@ -22,10 +22,10 @@ type Filters = { q: string; dept: string; type: string; loc: string };
 const NONE: Filters = { q: "", dept: "", type: "", loc: "" };
 const FILTER_KEYS = Object.keys(NONE) as (keyof Filters)[];
 
-const haystack = (j: Job) =>
+const haystack = (j: JobDTO) =>
   [j.title, j.dept, j.type, j.location, j.mode, j.experience, j.education, j.salary ?? "", j.summary, ...j.does, ...j.needs].join(" ").toLowerCase();
 
-function matches(j: Job, f: Filters, text: string, skip?: keyof Filters) {
+function matches(j: JobDTO, f: Filters, text: string, skip?: keyof Filters) {
   if (skip !== "dept" && f.dept && j.dept !== f.dept) return false;
   if (skip !== "type" && f.type && j.type !== f.type) return false;
   if (skip !== "loc" && f.loc && j.location !== f.loc) return false;
@@ -36,7 +36,7 @@ function matches(j: Job, f: Filters, text: string, skip?: keyof Filters) {
 const roles = (n: number) => `${n} ${n === 1 ? "role" : "roles"}`;
 
 /** Card fields follow the client's feedback: title, location, experience, salary range (under experience), education and apply-by date. */
-function JobCard({ job }: { job: Job }) {
+function JobCard({ job }: { job: JobDTO }) {
   return (
     <article className="jc">
       <h3 className="jc-title"><Link href={`/career/${job.slug}`} className="jc-link">{job.title}</Link></h3>
@@ -55,9 +55,9 @@ function JobCard({ job }: { job: Job }) {
 }
 
 /** Open roles: search, filters with live counts, reset, paging for long lists, and cards that open a dedicated job page. */
-export function Jobs() {
+export function Jobs({ initialJobs = JOBS }: { initialJobs?: JobDTO[] }) {
   const uid = useId();
-  const [all, setAll] = useState<Job[]>(JOBS);
+  const [all, setAll] = useState<JobDTO[]>(initialJobs);
   const [f, setF] = useState<Filters>(NONE);
   const [limit, setLimit] = useState(PAGE);
   const [ready, setReady] = useState(false);
@@ -71,12 +71,12 @@ export function Jobs() {
   const index = useMemo(() => new Map(all.map((j) => [j.slug, haystack(j)])), [all]);
   const locations = useMemo(() => [...new Set(all.map((j) => j.location))].sort(), [all]);
   const types = useMemo(() => [...new Set(all.map((j) => j.type))], [all]);
-  const depts = useMemo(() => DEPARTMENTS.filter((d) => all.some((j) => j.dept === d)), [all]);
+  const depts = useMemo(() => [...new Set(all.map((j) => j.dept))], [all]);
 
   // Restore filters from the address. On the dev server, ?jobs=N swaps in N fake roles to check the states above.
   useEffect(() => {
     const p = new URLSearchParams(location.search);
-    const apply = (list: Job[]) => {
+    const apply = (list: JobDTO[]) => {
       const has = (k: "dept" | "type" | "loc", v: string) => list.some((j) => (k === "dept" ? j.dept : k === "type" ? j.type : j.location) === v);
       const pick = (k: "dept" | "type" | "loc") => { const v = p.get(k) ?? ""; return has(k, v) ? v : ""; };
       setAll(list);
@@ -87,9 +87,9 @@ export function Jobs() {
     if (process.env.NODE_ENV === "development" && p.has("jobs") && Number.isInteger(n) && n >= 0) {
       import("@/data/careers-demo").then((m) => apply(m.demoJobs(Math.min(n, 200))));
     } else {
-      apply(JOBS);
+      apply(initialJobs);
     }
-  }, []);
+  }, [initialJobs]);
 
   useEffect(() => {
     if (!ready) return;

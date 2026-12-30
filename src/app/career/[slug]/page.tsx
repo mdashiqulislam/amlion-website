@@ -5,15 +5,15 @@ import { ApplyForm } from "@/components/ApplyForm";
 import { Footer } from "@/components/Footer";
 import { FloatNav } from "@/components/Nav";
 import { Icon, Roll, Sprite } from "@/components/ui";
-import { APPLY_REQUIREMENTS, BENEFIT_ITEMS, JOBS } from "@/data/careers";
+import { APPLY_REQUIREMENTS, BENEFIT_ITEMS } from "@/data/careers";
+import { getJobs, getSiteConfig } from "@/lib/cms";
 
-export function generateStaticParams() {
-  return JOBS.map((j) => ({ slug: j.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const job = JOBS.find((j) => j.slug === slug);
+  const jobs = await getJobs();
+  const job = jobs.find((j) => j.slug === slug);
   if (!job) return {};
   const title = `${job.title} | Careers | AML Consumer Care Ltd`;
   return { title, description: job.summary, openGraph: { title, description: job.summary } };
@@ -22,10 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 /** Dedicated job page: everything a candidate needs, then the application form on the same page. */
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const job = JOBS.find((j) => j.slug === slug);
+  const [jobs, site] = await Promise.all([getJobs(), getSiteConfig()]);
+  const job = jobs.find((j) => j.slug === slug);
   if (!job) notFound();
-  const i = JOBS.indexOf(job);
-  const next = JOBS[(i + 1) % JOBS.length];
+  const i = jobs.indexOf(job);
+  const next = jobs[(i + 1) % jobs.length];
 
   const facts: [string, string][] = [
     ["Department", job.dept],
@@ -104,16 +105,16 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                 <h2 id="apply-h">Apply for {job.title}</h2>
                 <p>Four details and your CV. It takes about five minutes, and you do not need an account.</p>
               </div>
-              <ApplyForm title={job.title} />
+              <ApplyForm title={job.title} jobId={job.dbId} />
             </section>
 
             <nav className="job-more" aria-label="More roles">
               <Link href="/career#roles" className="btn btn-line">All open roles</Link>
-              {next !== job && <Link href={`/career/${next.slug}`} className="job-next"><small>Next role</small><span>{next.title}</span></Link>}
+              {next && next !== job && <Link href={`/career/${next.slug}`} className="job-next"><small>Next role</small><span>{next.title}</span></Link>}
             </nav>
           </div>
         </main>
-        <Footer />
+        <Footer contact={site.contact} tagline={site.footer.tagline} credit={site.footer.credit} />
       </div>
 
       <div className="apply-bar">

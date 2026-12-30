@@ -18,8 +18,9 @@ const LABEL: Record<Key, string> = { name: "Full name", phone: "Phone or WhatsAp
  * Fields are uncontrolled so what the candidate typed survives any validation error.
  * Prototype: nothing is sent; the confirmation says so.
  */
-export function ApplyForm({ title, general = false }: { title: string; general?: boolean }) {
+export function ApplyForm({ title, general = false, jobId }: { title: string; general?: boolean; jobId?: number }) {
   const [errors, setErrors] = useState<Errors>({});
+  const [serverError, setServerError] = useState<string | null>(null);
   const [cv, setCv] = useState<File | null>(null);
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -36,7 +37,7 @@ export function ApplyForm({ title, general = false }: { title: string; general?:
     setErrors((e) => ({ ...e, cv: undefined }));
   };
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
     const d = new FormData(formRef.current!);
@@ -49,12 +50,34 @@ export function ApplyForm({ title, general = false }: { title: string; general?:
     if (!/^\S+@\S+\.\S+$/.test(email)) next.email = "Enter a valid email address, for example you@example.com.";
     if (!cv) next.cv = errors.cv ?? "Add your CV as a PDF or Word file.";
     setErrors(next);
+    setServerError(null);
     if (ORDER.some((k) => next[k])) {
       requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
     setBusy(true);
-    window.setTimeout(() => { setBusy(false); setDone(true); }, 900);
+    try {
+      const payload = new FormData();
+      payload.set("name", name);
+      payload.set("phone", phone);
+      payload.set("email", email);
+      payload.set("note", String(d.get("note") ?? "").trim());
+      payload.set("roleTitle", title);
+      if (jobId) payload.set("jobId", String(jobId));
+      payload.set("cv", cv!);
+
+      const res = await fetch("/api/apply", { method: "POST", body: payload });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setServerError(data.error || "Could not submit your application. Please try again.");
+      } else {
+        setDone(true);
+      }
+    } catch {
+      setServerError("Network error. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   const failed = ORDER.filter((k) => errors[k]);
@@ -133,6 +156,9 @@ export function ApplyForm({ title, general = false }: { title: string; general?:
           <textarea id="a-note" name="note" rows={3} placeholder="A few lines about you or why this role." />
         </div>
 
+        {serverError && (
+          <p className="fine" role="alert" style={{ color: "#B42318" }}>{serverError}</p>
+        )}
         <button className="btn btn-lime" type="submit" disabled={busy}>
           {busy ? <span className="spin-label"><i className="spin" aria-hidden="true" />Submitting, please wait</span> : <Roll>{general ? "Submit your CV" : "Submit application"}</Roll>}
           <span className="arrow"><Icon id="i-arrow" /></span>
@@ -145,14 +171,12 @@ export function ApplyForm({ title, general = false }: { title: string; general?:
       {done && (
         <div className="apply-done" role="status">
           <div className="ok"><Icon id="i-check" size={26} /></div>
-          <h3>{general ? "Your CV is ready to send" : "Your application is ready to send"}</h3>
+          <h3>{general ? "Your CV has been submitted" : "Application received"}</h3>
           <p>
-            {general ? "Your CV is" : <>Your application for <b>{title}</b> is</>} ready to go to the AML recruitment team.
-            This is a design prototype, so nothing was sent yet.
+            {general ? "Your CV has been sent" : <>Your application for <b>{title}</b> has been sent</>} to the AML recruitment team.
           </p>
           <div className="apply-done-actions">
             <Link className="btn btn-dark" href="/career#roles"><Roll>View other roles</Roll><span className="arrow"><Icon id="i-arrow" /></span></Link>
-            <button className="btn btn-line" type="button" onClick={() => setDone(false)}>Edit my application</button>
           </div>
         </div>
       )}

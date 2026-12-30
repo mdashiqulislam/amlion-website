@@ -1,0 +1,347 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// 1. CMS AUTH, SESSIONS, SETTINGS & MEDIA
+// ============================================================================
+
+model CmsUser {
+  id           Int          @id @default(autoincrement())
+  email        String       @unique @db.VarChar(191)
+  name         String       @db.VarChar(120)
+  passwordHash String       @map("password_hash") @db.VarChar(255)
+  role         String       @default("admin") @db.VarChar(32) // admin | editor | hr | custom
+  permissions  Json?        // string[] of allowed menu keys for non-admin users
+  isActive     Boolean      @default(true) @map("is_active")
+  lastLoginAt  DateTime?    @map("last_login_at")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+  sessions     CmsSession[]
+
+  @@map("cms_users")
+}
+
+model CmsSession {
+  id        String   @id @db.VarChar(128) // SHA-256 hash of raw token
+  userId    Int      @map("user_id")
+  user      CmsUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ipAddress String?  @map("ip_address") @db.VarChar(64)
+  userAgent String?  @map("user_agent") @db.VarChar(255)
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("cms_sessions")
+}
+
+model SiteSetting {
+  key       String   @id @db.VarChar(100)
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+model MediaAsset {
+  id        Int      @id @default(autoincrement())
+  url       String   @unique @db.VarChar(500)
+  filename  String   @db.VarChar(255)
+  alt       String   @default("") @db.VarChar(255)
+  mimeType  String   @map("mime_type") @db.VarChar(100)
+  sizeBytes Int      @map("size_bytes")
+  width     Int?
+  height    Int?
+  focalPos  String   @default("50% 50%") @map("focal_pos") @db.VarChar(32)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("media_assets")
+}
+
+// ============================================================================
+// 2. PRIMARY CONTENT COLLECTIONS
+// ============================================================================
+
+model HeroSlide {
+  id          Int      @id @default(autoincrement())
+  imageUrl    String   @map("image_url") @db.VarChar(500)
+  alt         String   @db.Text
+  bgColor     String   @default("#0B4A1C") @map("bg_color") @db.VarChar(32)
+  isMainCopy  Boolean  @default(false) @map("is_main_copy")
+  headline    String?  @db.VarChar(255)
+  subheadline String?  @db.Text
+  ctaLabel    String?  @map("cta_label") @db.VarChar(100)
+  ctaHref     String?  @map("cta_href") @db.VarChar(255)
+  mobileBrand String?  @map("mobile_brand") @db.VarChar(120)
+  mobileTitle String?  @map("mobile_title") @db.VarChar(160)
+  mobileLine  String?  @map("mobile_line") @db.VarChar(255)
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("hero_slides")
+}
+
+model ProductCategory {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique @db.VarChar(100)
+  slug      String    @unique @db.VarChar(120)
+  sortOrder Int       @default(0) @map("sort_order")
+  isActive  Boolean   @default(true) @map("is_active")
+  products  Product[]
+
+  @@index([isActive, sortOrder])
+  @@map("product_categories")
+}
+
+model Product {
+  id         Int             @id @default(autoincrement())
+  slug       String          @unique @db.VarChar(160)
+  name       String          @db.VarChar(200)
+  categoryId Int             @map("category_id")
+  category   ProductCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand      String          @db.VarChar(80) // Ziya | SYAWO
+  variant    String          @db.VarChar(160)
+  size       String          @db.VarChar(120)
+  imageUrl   String          @map("image_url") @db.VarChar(500)
+  details    Json            // string[]
+  isFeatured Boolean         @default(false) @map("is_featured")
+  sortOrder  Int             @default(0) @map("sort_order")
+  isActive   Boolean         @default(true) @map("is_active")
+  createdAt  DateTime        @default(now()) @map("created_at")
+  updatedAt  DateTime        @updatedAt @map("updated_at")
+
+  @@index([categoryId])
+  @@index([isActive, sortOrder])
+  @@index([isFeatured, sortOrder])
+  @@map("products")
+}
+
+model NewsPost {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique @db.VarChar(160)
+  kind        String    @default("News") @db.VarChar(32) // News | Event
+  whenLabel   String    @map("when_label") @db.VarChar(120)
+  title       String    @db.VarChar(255)
+  summary     String    @db.Text
+  coverImage  String    @map("cover_image") @db.VarChar(500)
+  coverAlt    String    @default("") @map("cover_alt") @db.VarChar(500)
+  coverPos    String    @default("50% 50%") @map("cover_pos") @db.VarChar(32)
+  author      String?   @db.VarChar(120)
+  tags        Json?     // string[]
+  bodyBlocks  Json?     @map("body_blocks") // Block[]
+  isLinked    Boolean   @default(true) @map("is_linked")
+  status      String    @default("published") @db.VarChar(32) // draft | published
+  publishedAt DateTime? @map("published_at")
+  sortOrder   Int       @default(0) @map("sort_order")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@index([status, sortOrder])
+  @@map("news_posts")
+}
+
+model Job {
+  id               Int              @id @default(autoincrement())
+  slug             String           @unique @db.VarChar(160)
+  title            String           @db.VarChar(200)
+  department       String           @db.VarChar(80)
+  location         String           @db.VarChar(160)
+  employmentType   String           @default("Full-time") @map("employment_type") @db.VarChar(60)
+  workMode         String           @default("On site") @map("work_mode") @db.VarChar(60)
+  experience       String           @db.VarChar(120)
+  salary           String?          @db.VarChar(120)
+  education        String           @db.VarChar(160)
+  postedLabel      String           @map("posted_label") @db.VarChar(80)
+  deadline         String           @db.VarChar(80)
+  summary          String           @db.Text
+  about            String           @db.Text
+  responsibilities Json             // string[]
+  requirements     Json             // string[]
+  isActive         Boolean          @default(true) @map("is_active")
+  sortOrder        Int              @default(0) @map("sort_order")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+  applications     JobApplication[]
+
+  @@index([isActive, sortOrder])
+  @@map("jobs")
+}
+
+model TeamMember {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(160)
+  role      String   @db.VarChar(160)
+  photoUrl  String?  @map("photo_url") @db.VarChar(500)
+  sortOrder Int      @default(0) @map("sort_order")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder])
+  @@map("team_members")
+}
+
+// ============================================================================
+// 3. STRUCTURED SECTIONS & REFERENCE LISTS
+// ============================================================================
+
+model Certification {
+  id         Int      @id @default(autoincrement())
+  title      String   @db.VarChar(120)
+  plainText  String   @map("plain_text") @db.VarChar(255)
+  note       String?  @db.Text
+  logoUrl    String   @map("logo_url") @db.VarChar(500)
+  width      Int      @default(353)
+  height     Int      @default(352)
+  isFeatured Boolean  @default(false) @map("is_featured")
+  sortOrder  Int      @default(0) @map("sort_order")
+  isActive   Boolean  @default(true) @map("is_active")
+
+  @@index([isActive, sortOrder])
+  @@map("certifications")
+}
+
+model GenuineCheck {
+  id        Int     @id @default(autoincrement())
+  title     String  @db.VarChar(160)
+  text      String  @db.Text
+  spotX     Float?  @map("spot_x")
+  spotY     Float?  @map("spot_y")
+  spotZoom  Int?    @map("spot_zoom")
+  sortOrder Int     @default(0) @map("sort_order")
+  isActive  Boolean @default(true) @map("is_active")
+
+  @@index([isActive, sortOrder])
+  @@map("genuine_checks")
+}
+
+model Faq {
+  id        Int     @id @default(autoincrement())
+  question  String  @db.VarChar(300)
+  answer    String  @db.Text
+  sortOrder Int     @default(0) @map("sort_order")
+  isActive  Boolean @default(true) @map("is_active")
+
+  @@index([isActive, sortOrder])
+  @@map("faqs")
+}
+
+model ExportCountry {
+  id        Int     @id @default(autoincrement())
+  name      String  @db.VarChar(120)
+  isoCode   String  @unique @map("iso_code") @db.VarChar(8)
+  lat       Float
+  lon       Float
+  sortOrder Int     @default(0) @map("sort_order")
+  isActive  Boolean @default(true) @map("is_active")
+
+  @@index([isActive, sortOrder])
+  @@map("export_countries")
+}
+
+model PageSection {
+  id         Int      @id @default(autoincrement())
+  pageSlug   String   @map("page_slug") @db.VarChar(80)
+  sectionKey String   @map("section_key") @db.VarChar(80)
+  content    Json
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@unique([pageSlug, sectionKey])
+  @@map("page_sections")
+}
+
+// ============================================================================
+// 4. VISITOR FORM SUBMISSIONS
+// ============================================================================
+
+model ContactInquiry {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(160)
+  topic       String   @db.VarChar(160)
+  message     String   @db.Text
+  contactInfo String   @map("contact_info") @db.VarChar(200)
+  status      String   @default("new") @db.VarChar(32) // new | read | replied | archived
+  adminNote   String?  @map("admin_note") @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([status, createdAt])
+  @@map("contact_inquiries")
+}
+
+model JobApplication {
+  id           Int      @id @default(autoincrement())
+  jobId        Int?     @map("job_id")
+  job          Job?     @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  roleTitle    String   @map("role_title") @db.VarChar(200)
+  fullName     String   @map("full_name") @db.VarChar(160)
+  phone        String   @db.VarChar(60)
+  email        String   @db.VarChar(191)
+  cvStoredPath String   @map("cv_stored_path") @db.VarChar(500)
+  cvFilename   String   @map("cv_filename") @db.VarChar(255)
+  cvMimeType   String   @map("cv_mime_type") @db.VarChar(120)
+  cvSizeBytes  Int      @map("cv_size_bytes")
+  note         String?  @db.Text
+  status       String   @default("new") @db.VarChar(32) // new | reviewed | shortlisted | rejected
+  adminNote    String?  @map("admin_note") @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([jobId])
+  @@index([status, createdAt])
+  @@map("job_applications")
+}
+
+// ============================================================================
+// 5. AUDIT LOGS & DYNAMIC SEO
+// ============================================================================
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?     @map("user_id")
+  userEmail String?  @map("user_email") @db.VarChar(191)
+  userName  String?  @map("user_name") @db.VarChar(120)
+  userRole  String?  @map("user_role") @db.VarChar(32)
+  action    String   @db.VarChar(60) // LOGIN_SUCCESS | LOGIN_FAILED | LOGOUT | CREATE | UPDATE | DELETE | UPLOAD | PROFILE_UPDATE | PASSWORD_CHANGE | CV_DOWNLOAD
+  resource  String   @db.VarChar(80)
+  entityId  String?  @map("entity_id") @db.VarChar(120)
+  summary   String   @db.VarChar(500)
+  ipAddress String?  @map("ip_address") @db.VarChar(64)
+  userAgent String?  @map("user_agent") @db.VarChar(255)
+  before    Json?
+  after     Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([resource, createdAt])
+  @@index([userEmail, createdAt])
+  @@index([action, createdAt])
+  @@map("audit_logs")
+}
+
+model SeoPage {
+  id            Int      @id @default(autoincrement())
+  routePath     String   @unique @map("route_path") @db.VarChar(191) // e.g. "/", "/about", "/products"
+  pageName      String   @map("page_name") @db.VarChar(120)
+  title         String   @db.VarChar(200)
+  description   String   @db.VarChar(500)
+  keywords      String?  @db.VarChar(500)
+  ogTitle       String?  @map("og_title") @db.VarChar(200)
+  ogDescription String?  @map("og_description") @db.VarChar(500)
+  ogImage       String?  @map("og_image") @db.VarChar(500)
+  canonicalUrl  String?  @map("canonical_url") @db.VarChar(500)
+  robots        String   @default("index, follow") @db.VarChar(64)
+  jsonLd        Json?    @map("json_ld")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("seo_pages")
+}

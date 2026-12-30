@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { NEWS } from "@/data/consumer";
-import type { NewsItem } from "@/data/consumer";
-import { COVERS } from "@/data/news";
-import type { Block, Post } from "@/data/news";
+import type { Block } from "@/data/news";
+import type { NewsArticleDTO, NewsCardDTO } from "@/lib/cms";
 import { NewsCard } from "./News";
 import { ShareBar } from "./ShareBar";
 import { Icon, Roll } from "./ui";
@@ -60,11 +58,9 @@ function Blocks({ body }: { body: Block[] }) {
  * Universal article template: breadcrumb, heading, cover photo, readable body, side panel with contents and sharing,
  * tags and more from AML. Works for any post, whatever blocks it contains.
  */
-export function Article({ item, post }: { item: NewsItem; post: Post }) {
-  const cover = COVERS[item.cover];
-  const minutes = Math.max(1, Math.round(words(post.body) / 200));
-  const toc = post.body.filter((b): b is Extract<Block, { t: "h2" }> => b.t === "h2").filter((b) => b.text !== "Want to know more?");
-  const more = NEWS.filter((n) => n.id !== item.id);
+export function Article({ article, more }: { article: NewsArticleDTO; more: NewsCardDTO[] }) {
+  const minutes = Math.max(1, Math.round(words(article.body) / 200));
+  const toc = article.body.filter((b): b is Extract<Block, { t: "h2" }> => b.t === "h2").filter((b) => b.text !== "Want to know more?");
 
   return (
     <main id="main" className="job-page article">
@@ -74,30 +70,30 @@ export function Article({ item, post }: { item: NewsItem; post: Post }) {
           <span aria-hidden="true">/</span>
           <Link href="/#news">Events &amp; news</Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">{item.title}</span>
+          <span aria-current="page">{article.title}</span>
         </nav>
 
         <header className="art-head">
           <div className="art-meta">
-            <span className={`nc-tag ${item.kind === "Event" ? "ev" : ""}`}>{item.kind}</span>
-            <span>{item.when}</span>
+            <span className={`nc-tag ${article.kind === "Event" ? "ev" : ""}`}>{article.kind}</span>
+            <span>{article.when}</span>
             <span aria-hidden="true">·</span>
             <span>{minutes} min read</span>
           </div>
-          <h1>{item.title}</h1>
-          <p className="art-lede">{item.summary}</p>
-          {post.author && <p className="art-by">By {post.author}</p>}
+          <h1>{article.title}</h1>
+          <p className="art-lede">{article.summary}</p>
+          {article.author && <p className="art-by">By {article.author}</p>}
         </header>
 
         <figure className="art-cover">
-          <Image src={cover.src} alt={cover.alt} fill priority sizes="(max-width: 1240px) 100vw, 1240px" style={{ objectPosition: cover.pos }} />
+          <Image src={article.coverSrc} alt={article.coverAlt} fill priority sizes="(max-width: 1240px) 100vw, 1240px" style={{ objectPosition: article.coverPos }} />
         </figure>
 
         <div className="art-layout">
           <article className="art-body">
-            <Blocks body={post.body} />
-            {post.tags && post.tags.length > 0 && (
-              <ul className="art-tags" aria-label="Tags">{post.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            <Blocks body={article.body} />
+            {article.tags && article.tags.length > 0 && (
+              <ul className="art-tags" aria-label="Tags">{article.tags.map((t) => <li key={t}>{t}</li>)}</ul>
             )}
           </article>
 
@@ -108,7 +104,7 @@ export function Article({ item, post }: { item: NewsItem; post: Post }) {
                 <ol>{toc.map((h) => <li key={h.text}><a href={`#${slugify(h.text)}`}>{h.text}</a></li>)}</ol>
               </nav>
             )}
-            <ShareBar title={item.title} />
+            <ShareBar title={article.title} />
           </aside>
         </div>
 

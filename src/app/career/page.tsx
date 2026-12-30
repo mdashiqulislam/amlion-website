@@ -4,14 +4,20 @@ import { CareerHero, CvBand, HiringSteps, Perks } from "@/components/Career";
 import { Jobs } from "@/components/Jobs";
 import { FloatNav } from "@/components/Nav";
 import { Sprite } from "@/components/ui";
+import { getJobs, getSeoMetadata, getSiteConfig } from "@/lib/cms";
 
-export const metadata: Metadata = {
-  title: "Careers | AML Consumer Care Ltd",
-  description: "Join AML Consumer Care and be part of our journey in bringing trusted consumer brands to households across Bangladesh. Search open roles and apply online.",
-  openGraph: { title: "Careers | AML Consumer Care Ltd", description: "Join AML Consumer Care and be part of our journey in bringing trusted consumer brands to households across Bangladesh. Search open roles and apply online." },
-};
+export const dynamic = "force-dynamic";
 
-export default function CareerPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  return getSeoMetadata("/career", {
+    title: "Careers | AML Consumer Care Ltd",
+    description: "Join AML Consumer Care and be part of our journey in bringing trusted consumer brands to households across Bangladesh. Search open roles and apply online.",
+  });
+}
+
+export default async function CareerPage() {
+  const [jobs, site] = await Promise.all([getJobs(), getSiteConfig()]);
+
   return (
     <>
       <Sprite />
@@ -20,11 +26,11 @@ export default function CareerPage() {
         <main id="main">
           <CareerHero />
           <Perks />
-          <Jobs />
+          <Jobs initialJobs={jobs} />
           <HiringSteps />
           <CvBand />
         </main>
-        <Footer />
+        <Footer contact={site.contact} tagline={site.footer.tagline} credit={site.footer.credit} />
       </div>
     </>
   );

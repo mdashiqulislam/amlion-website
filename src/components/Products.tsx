@@ -4,10 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CATEGORIES, PRODUCTS } from "@/data/consumer";
-import type { Product } from "@/data/consumer";
+import type { ProductDTO } from "@/lib/cms";
 import { Icon, Label, Roll } from "./ui";
 
-/** The eight products shown in the landing page scroller, mixing every category. */
 const FEATURED_IDS = [
   "ziya-advanced-whitening-toothpaste",
   "ziya-sensitive-care-toothpaste",
@@ -18,11 +17,20 @@ const FEATURED_IDS = [
   "ziya-original-petroleum-jelly",
   "ziya-enamel-repair-toothpaste",
 ];
-const FEATURED = FEATURED_IDS.map((id) => PRODUCTS.find((p) => p.id === id)!).filter(Boolean);
 
-const TABS = ["All", ...CATEGORIES] as const;
+const DEFAULT_PRODUCTS: ProductDTO[] = PRODUCTS.map((p) => ({
+  ...p,
+  image: `/products/${p.image}.webp`,
+  isFeatured: FEATURED_IDS.includes(p.id),
+}));
 
-function Drawer({ product, onClose }: { product: Product; onClose: () => void }) {
+const DEFAULT_FEATURED = FEATURED_IDS.map((id) => DEFAULT_PRODUCTS.find((p) => p.id === id)!).filter(Boolean);
+
+function resolveProductImg(img: string) {
+  return img.startsWith("/") || img.startsWith("http") ? img : `/products/${img}.webp`;
+}
+
+function Drawer({ product, onClose }: { product: ProductDTO; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -45,7 +53,7 @@ function Drawer({ product, onClose }: { product: Product; onClose: () => void })
           <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
         </button>
         <div className="drawer-art">
-          <Image src={`/products/${product.image}.webp`} width={321} height={273} alt={product.name} />
+          <Image src={resolveProductImg(product.image)} width={321} height={273} alt={product.name} />
         </div>
         <Label>{product.category}</Label>
         <h3>{product.name}</h3>
@@ -70,11 +78,11 @@ function Drawer({ product, onClose }: { product: Product; onClose: () => void })
   );
 }
 
-function Card({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }) {
+function Card({ p, onOpen }: { p: ProductDTO; onOpen: (p: ProductDTO) => void }) {
   return (
     <button className="pc" onClick={() => onOpen(p)} aria-label={`${p.name}, view details`}>
       <span className="pc-img">
-        <Image src={`/products/${p.image}.webp`} width={321} height={273} alt="" sizes="321px" />
+        <Image src={resolveProductImg(p.image)} width={321} height={273} alt="" sizes="321px" />
       </span>
       <span className="pc-body">
         <span className="pc-tag">{p.category}</span>
@@ -85,8 +93,8 @@ function Card({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }) {
 }
 
 /** Landing page: left-aligned heading, a See all button, and a row of eight product cards that scrolls sideways. */
-export function Products() {
-  const [open, setOpen] = useState<Product | null>(null);
+export function Products({ featured = DEFAULT_FEATURED }: { featured?: ProductDTO[] }) {
+  const [open, setOpen] = useState<ProductDTO | null>(null);
   const close = useCallback(() => setOpen(null), []);
 
   return (
@@ -101,7 +109,7 @@ export function Products() {
         </div>
 
         <ul className="pscroll" aria-label="Featured products, scroll sideways for more" tabIndex={-1}>
-          {FEATURED.map((p) => (
+          {featured.map((p) => (
             <li key={p.id}><Card p={p} onOpen={setOpen} /></li>
           ))}
         </ul>
@@ -112,18 +120,25 @@ export function Products() {
 }
 
 /** Products page: category tabs, three cards per row, click a card for details. No buying on the site. */
-export function ProductCatalog() {
-  const [tab, setTab] = useState<(typeof TABS)[number]>("All");
-  const [open, setOpen] = useState<Product | null>(null);
+export function ProductCatalog({
+  products = DEFAULT_PRODUCTS,
+  categories = [...CATEGORIES],
+}: {
+  products?: ProductDTO[];
+  categories?: string[];
+}) {
+  const tabs = ["All", ...categories];
+  const [tab, setTab] = useState<string>("All");
+  const [open, setOpen] = useState<ProductDTO | null>(null);
   const close = useCallback(() => setOpen(null), []);
-  const shown = PRODUCTS.filter((p) => tab === "All" || p.category === tab);
+  const shown = products.filter((p) => tab === "All" || p.category === tab);
 
   // Open a category straight from a link such as /products?category=Oral%20Care.
   useEffect(() => {
     const c = new URLSearchParams(location.search).get("category");
-    const hit = CATEGORIES.find((x) => x === c);
+    const hit = categories.find((x) => x === c);
     if (hit) setTab(hit);
-  }, []);
+  }, [categories]);
 
   return (
     <section className="catalog" aria-labelledby="catalog-h">
@@ -134,7 +149,7 @@ export function ProductCatalog() {
         </header>
 
         <div className="tabs" role="tablist" aria-label="Product categories">
-          {TABS.map((t) => (
+          {tabs.map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>{t}</button>
           ))}
         </div>

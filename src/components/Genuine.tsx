@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { GENUINE_CHECKS } from "@/data/consumer";
+import type { GenuineCheck } from "@/data/consumer";
 import { Icon, Roll } from "./ui";
 
 /** The pack image sits in a 1359 x 1157 frame, so markers and the zoom lens use the same percentages. */
@@ -11,9 +12,10 @@ const SRC = "/genuine/spray-front.webp";
 const ALT = "Front of the Ziya Cooling Menthol Oral Spray box and bottle, with the brand name and the Halal mark";
 
 /** Is it genuine? The real pack image with markers on each feature, a zoom lens, and a linked checklist. */
-export function Genuine() {
+export function Genuine({ checks = GENUINE_CHECKS }: { checks?: GenuineCheck[] }) {
+  const list = checks.length > 0 ? checks : GENUINE_CHECKS;
   const [active, setActive] = useState(0);
-  const check = GENUINE_CHECKS[active];
+  const check = list[active] ?? list[0];
   const spot = check.spot;
 
   return (
@@ -30,7 +32,7 @@ export function Genuine() {
               <div className="gv-art">
                 <Image src={SRC} width={W} height={H} alt={ALT} priority unoptimized draggable={false} />
               </div>
-              {GENUINE_CHECKS.map((c, i) => c.spot && (
+              {list.map((c, i) => c.spot && (
                 <button
                   key={c.title}
                   className={`gv-pin${active === i ? " on" : ""}`}
@@ -65,7 +67,7 @@ export function Genuine() {
           </div>
 
           <ol className="checks reveal">
-            {GENUINE_CHECKS.map((c, i) => (
+            {list.map((c, i) => (
               <li key={c.title} className={`check${active === i ? " on" : ""}`}>
                 <button className="check-btn" onClick={() => setActive(i)} aria-pressed={active === i}>
                   <span className="num">{i + 1}</span>

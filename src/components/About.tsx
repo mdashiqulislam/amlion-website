@@ -22,17 +22,25 @@ export function AboutHero() {
 }
 
 /** Brief description of AML Consumer Care. */
-export function Overview() {
+export function Overview({
+  paragraphs = [
+    "AML Consumer Care is dedicated to bringing quality, innovative and accessible oral and personal care products to Bangladesh.",
+    "Our strategic manufacturing partner, AmLion Malaysia, supports us with over 32 years of expertise, established R&D capabilities and internationally recognised manufacturing standards.",
+  ],
+  facts = OVERVIEW.facts as unknown as { value: string; label: string }[],
+}: {
+  paragraphs?: string[];
+  facts?: { value: string; label: string }[];
+}) {
   return (
     <section className="block" id="who" aria-labelledby="who-h">
       <div className="wrap ab-who">
         <div>
           <h2 className="h2" id="who-h">Who we <span className="soft">are</span></h2>
-          <p className="ab-p">AML Consumer Care is dedicated to bringing quality, innovative and accessible oral and personal care products to Bangladesh.</p>
-          <p className="ab-p">Our strategic manufacturing partner, AmLion Malaysia, supports us with over 32 years of expertise, established R&amp;D capabilities and internationally recognised manufacturing standards.</p>
+          {paragraphs.map((p, i) => <p key={i} className="ab-p">{p}</p>)}
         </div>
         <ul className="ab-facts">
-          {OVERVIEW.facts.map((f) => (
+          {facts.map((f) => (
             <li key={f.value}><b>{f.value}</b><span>{f.label}</span></li>
           ))}
         </ul>
@@ -41,32 +49,36 @@ export function Overview() {
   );
 }
 
-export function MissionVision() {
+export function MissionVision({ mission = MISSION, vision = VISION }: { mission?: string; vision?: string }) {
   return (
     <section className="block" id="mission" aria-label="Mission and vision">
       <div className="wrap ab-mv">
         <article className="mv mission">
           <h2>Our Mission</h2>
-          <p>{MISSION}</p>
+          <p>{mission}</p>
         </article>
         <article className="mv vision">
           <h2>Our Vision</h2>
-          <p>{VISION}</p>
+          <p>{vision}</p>
         </article>
       </div>
     </section>
   );
 }
 
-export function Belief() {
+export function Belief({
+  belief = BELIEF as unknown as { line: string; text: string; points: { title: string; text: string }[] },
+}: {
+  belief?: { line: string; text: string; points: { title: string; text: string }[] };
+}) {
   return (
     <section className="block" id="belief" aria-labelledby="belief-h">
       <div className="wrap ab-belief">
         <span className="label">We believe in</span>
-        <h2 id="belief-h">{BELIEF.line}</h2>
-        <p>{BELIEF.text}</p>
+        <h2 id="belief-h">{belief.line}</h2>
+        <p>{belief.text}</p>
         <ul>
-          {BELIEF.points.map((p) => (
+          {belief.points.map((p) => (
             <li key={p.title}><h3>{p.title}</h3><span>{p.text}</span></li>
           ))}
         </ul>
@@ -108,8 +120,8 @@ function PeopleGrid({ people, id, title, lede, cols = 3, tiered = false }: { peo
   );
 }
 
-export function LeadingTeam() {
-  return <PeopleGrid id="team" tiered people={TEAM} title={<>Our leading <span className="soft">team</span></>} lede="The people who run AML day to day." />;
+export function LeadingTeam({ team = TEAM }: { team?: Person[] }) {
+  return <PeopleGrid id="team" tiered people={team} title={<>Our leading <span className="soft">team</span></>} lede="The people who run AML day to day." />;
 }
 
 export function AboutCta() {

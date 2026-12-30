@@ -4,35 +4,42 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { NEWS } from "@/data/consumer";
-import type { NewsItem } from "@/data/consumer";
 import { COVERS, POSTS } from "@/data/news";
+import type { NewsCardDTO } from "@/lib/cms";
 import { Icon } from "./ui";
 
-function Cover({ kind }: { kind: NewsItem["cover"] }) {
-  const c = COVERS[kind];
-  return (
-    <div className="nc-cover">
-      <Image src={c.src} alt={c.alt} fill sizes="(max-width: 720px) 100vw, 410px" style={{ objectPosition: c.pos }} />
-    </div>
-  );
-}
+const DEFAULT_NEWS: NewsCardDTO[] = NEWS.map((n) => {
+  const c = COVERS[n.cover];
+  return {
+    id: n.id,
+    kind: n.kind,
+    when: n.when,
+    title: n.title,
+    summary: n.summary,
+    coverSrc: c.src,
+    coverAlt: c.alt,
+    coverPos: c.pos,
+    linked: !n.unlinked && POSTS.some((p) => p.slug === n.id),
+  };
+});
 
-/** A news or event card. It links to its article when one exists in POSTS, otherwise it is informational only. */
-export function NewsCard({ n }: { n: NewsItem }) {
-  const linked = !n.unlinked && POSTS.some((p) => p.slug === n.id);
+/** A news or event card. It links to its article when one exists, otherwise it is informational only. */
+export function NewsCard({ n }: { n: NewsCardDTO }) {
   return (
-    <article className={`nc${linked ? " linked" : ""}`}>
-      <Cover kind={n.cover} />
+    <article className={`nc${n.linked ? " linked" : ""}`}>
+      <div className="nc-cover">
+        <Image src={n.coverSrc} alt={n.coverAlt} fill sizes="(max-width: 720px) 100vw, 410px" style={{ objectPosition: n.coverPos }} />
+      </div>
       <div className="nc-body">
         <div className="nc-meta">
           <span className={`nc-tag ${n.kind === "Event" ? "ev" : ""}`}>{n.kind}</span>
           <span className="nc-when">{n.when}</span>
         </div>
         <div className="nc-content">
-          <h3>{linked ? <Link href={`/news/${n.id}`} className="nc-link">{n.title}</Link> : n.title}</h3>
+          <h3>{n.linked ? <Link href={`/news/${n.id}`} className="nc-link">{n.title}</Link> : n.title}</h3>
           <p>{n.summary}</p>
         </div>
-        {linked && <span className="nc-more" aria-hidden="true">Read article <i><Icon id="i-arrow" size={14} /></i></span>}
+        {n.linked && <span className="nc-more" aria-hidden="true">Read article <i><Icon id="i-arrow" size={14} /></i></span>}
       </div>
     </article>
   );
@@ -52,7 +59,7 @@ function StraightArrow({ dir }: { dir: "left" | "right" }) {
  * News and events overview. Cards sit on one line; three show at a time and the arrows scroll the rest in.
  * Cards link to an article when one exists.
  */
-export function News() {
+export function News({ items = DEFAULT_NEWS }: { items?: NewsCardDTO[] }) {
   const rail = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ atStart: true, atEnd: false });
 
@@ -100,7 +107,7 @@ export function News() {
         </div>
 
         <div className="nrail" ref={rail}>
-          {NEWS.map((n) => <NewsCard key={n.id} n={n} />)}
+          {items.map((n) => <NewsCard key={n.id} n={n} />)}
         </div>
       </div>
     </section>

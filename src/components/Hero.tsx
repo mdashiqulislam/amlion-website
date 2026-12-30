@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { HeroSlideDTO } from "@/lib/cms";
 import { Icon, Roll } from "./ui";
 
 /**
@@ -10,16 +11,15 @@ import { Icon, Roll } from "./ui";
  * `bg` is the photo's own tone: it fills the text area on phones, where the photo becomes a strip below the text.
  */
 /** `cap` is a short caption shown only on phones, where the banner artwork is too small to read. */
-type Slide = { image: string; alt: string; bg: string; copy?: boolean; cap?: { brand: string; title: string; line: string } };
-const SLIDES: Slide[] = [
-  { image: "/hero/banner-main-hd.webp", bg: "#0B4A1C", copy: true, alt: "The full ZIYA and SYAWO range, from body mists and body washes to petroleum jelly, olive oil, toothpaste and oral spray, lined up on a green ledge among falling leaves" },
-  { image: "/hero/banner-1-hd.webp", bg: "#7C84A8", cap: { brand: "ZIYA · Toothpaste", title: "Whitening+ Advanced", line: "For a brighter, whiter smile." }, alt: "ZIYA Whitening+ Advanced toothpaste: a brighter, whiter smile. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-2-hd.webp", bg: "#CBA09C", cap: { brand: "ZIYA · Toothpaste", title: "Sensitive+ Care", line: "Gentle care for sensitive teeth." }, alt: "ZIYA Sensitive+ Care toothpaste: perfect care for sensitive teeth. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-3-hd.webp", bg: "#CDE3E7", cap: { brand: "ZIYA · Toothpaste", title: "Everyday family care", line: "Enamel Repair, Radiant Fresh and Natural Clean." }, alt: "ZIYA regular toothpaste for everyday family care, in Enamel Repair, Radiant Fresh and Natural Clean. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-4-hd.webp", bg: "#DCE0D5", cap: { brand: "ZIYA · Oral spray", title: "ZIYA Oral Spray", line: "Cooling Menthol, Honey Fresh and Kids." }, alt: "ZIYA Oral Spray in Cooling Menthol, Honey Fresh and Kids: a fresh feeling for your mouth. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-5-hd.webp", bg: "#E2D1BC", cap: { brand: "ZIYA · Olive oil", title: "Premium Spanish Olive Oil", line: "Softness for face, body and hair." }, alt: "ZIYA Premium Spanish Olive Oil for face, body and hair: softness in every drop. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-6-hd.webp", bg: "#E8DDD5", cap: { brand: "SYAWO · Body wash", title: "SYAWO Body Wash", line: "Cleanse. Nourish. Refresh." }, alt: "SYAWO Body Wash in four Korean-inspired scents: cleanse, nourish, refresh. Halal certified, made in Malaysia" },
-  { image: "/hero/banner-7-hd.webp", bg: "#E3C8B6", cap: { brand: "SYAWO · Body mist", title: "SYAWO Body Mist", line: "New vibes, different personality." }, alt: "SYAWO Body Mist in four scents: new vibes, different personality. Halal certified, made in Malaysia" },
+const DEFAULT_SLIDES: HeroSlideDTO[] = [
+  { id: 1, image: "/hero/banner-main-hd.webp", bg: "#0B4A1C", copy: true, headline: "Malaysian Expertise.\nTrusted Care\nfor Bangladesh.", subheadline: "Supported by AmLion Malaysia, our strategic manufacturing partner, AML brings quality, innovation and trusted everyday care to families across Bangladesh.", ctaLabel: "Explore Products", ctaHref: "#products", alt: "The full ZIYA and SYAWO range, from body mists and body washes to petroleum jelly, olive oil, toothpaste and oral spray, lined up on a green ledge among falling leaves" },
+  { id: 2, image: "/hero/banner-1-hd.webp", bg: "#7C84A8", copy: false, cap: { brand: "ZIYA · Toothpaste", title: "Whitening+ Advanced", line: "For a brighter, whiter smile." }, alt: "ZIYA Whitening+ Advanced toothpaste: a brighter, whiter smile. Halal certified, made in Malaysia" },
+  { id: 3, image: "/hero/banner-2-hd.webp", bg: "#CBA09C", copy: false, cap: { brand: "ZIYA · Toothpaste", title: "Sensitive+ Care", line: "Gentle care for sensitive teeth." }, alt: "ZIYA Sensitive+ Care toothpaste: perfect care for sensitive teeth. Halal certified, made in Malaysia" },
+  { id: 4, image: "/hero/banner-3-hd.webp", bg: "#CDE3E7", copy: false, cap: { brand: "ZIYA · Toothpaste", title: "Everyday family care", line: "Enamel Repair, Radiant Fresh and Natural Clean." }, alt: "ZIYA regular toothpaste for everyday family care, in Enamel Repair, Radiant Fresh and Natural Clean. Halal certified, made in Malaysia" },
+  { id: 5, image: "/hero/banner-4-hd.webp", bg: "#DCE0D5", copy: false, cap: { brand: "ZIYA · Oral spray", title: "ZIYA Oral Spray", line: "Cooling Menthol, Honey Fresh and Kids." }, alt: "ZIYA Oral Spray in Cooling Menthol, Honey Fresh and Kids: a fresh feeling for your mouth. Halal certified, made in Malaysia" },
+  { id: 6, image: "/hero/banner-5-hd.webp", bg: "#E2D1BC", copy: false, cap: { brand: "ZIYA · Olive oil", title: "Premium Spanish Olive Oil", line: "Softness for face, body and hair." }, alt: "ZIYA Premium Spanish Olive Oil for face, body and hair: softness in every drop. Halal certified, made in Malaysia" },
+  { id: 7, image: "/hero/banner-6-hd.webp", bg: "#E8DDD5", copy: false, cap: { brand: "SYAWO · Body wash", title: "SYAWO Body Wash", line: "Cleanse. Nourish. Refresh." }, alt: "SYAWO Body Wash in four Korean-inspired scents: cleanse, nourish, refresh. Halal certified, made in Malaysia" },
+  { id: 8, image: "/hero/banner-7-hd.webp", bg: "#E3C8B6", copy: false, cap: { brand: "SYAWO · Body mist", title: "SYAWO Body Mist", line: "New vibes, different personality." }, alt: "SYAWO Body Mist in four scents: new vibes, different personality. Halal certified, made in Malaysia" },
 ];
 const AUTOPLAY_MS = 6500;
 
@@ -27,7 +27,8 @@ const AUTOPLAY_MS = 6500;
  * Hero from the Figma frame "Version #2" (1440 x 731): a swipeable carousel of 1352 x 572 cards, the next card peeking in
  * from the right, and a pill of dots below. Autoplays, and pauses on hover, focus, touch and for reduced motion.
  */
-export function Hero() {
+export function Hero({ slides = DEFAULT_SLIDES }: { slides?: HeroSlideDTO[] }) {
+  const SLIDES = slides.length > 0 ? slides : DEFAULT_SLIDES;
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -151,15 +152,15 @@ export function Hero() {
             {s.copy && (
               <div className="hero3-copy">
                 <h1 className="hero3-title">
-                  Malaysian Expertise.<br />
-                  Trusted Care<br />
-                  for Bangladesh.
+                  {(s.headline ?? "Malaysian Expertise.\nTrusted Care\nfor Bangladesh.").split("\n").map((line, li, arr) => (
+                    <span key={li}>{line}{li < arr.length - 1 && <br />}</span>
+                  ))}
                 </h1>
                 <p className="hero3-sub">
-                  Supported by AmLion Malaysia, our strategic manufacturing partner, AML brings quality, innovation and trusted everyday care to families across Bangladesh.
+                  {s.subheadline ?? "Supported by AmLion Malaysia, our strategic manufacturing partner, AML brings quality, innovation and trusted everyday care to families across Bangladesh."}
                 </p>
-                <a className="hero3-btn" href="#products" tabIndex={i === active ? 0 : -1}>
-                  <Roll>Explore Products</Roll>
+                <a className="hero3-btn" href={s.ctaHref ?? "#products"} tabIndex={i === active ? 0 : -1}>
+                  <Roll>{s.ctaLabel ?? "Explore Products"}</Roll>
                   <span className="arrow"><Icon id="i-arrow" /></span>
                 </a>
               </div>

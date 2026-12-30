@@ -3,3 +3,8 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+.env
+.env.local
+.env.*.local
+storage/private
+public/uploads

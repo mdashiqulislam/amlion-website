@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { CONTACT } from "@/data/content";
+import type { SiteContactDTO } from "@/lib/cms";
 import { AskButton } from "./Contact";
-
-const tel = CONTACT.phone.replace(/[^+\d]/g, "");
 
 function Item({ icon, children }: { icon: string; children: React.ReactNode }) {
   return (
@@ -14,22 +13,31 @@ function Item({ icon, children }: { icon: string; children: React.ReactNode }) {
 }
 
 /** Footer from the Figma frame "Footer" (1440 x 703): three columns, a centred divider row, and a faint AML wordmark sitting on the bottom edge. */
-export function Footer() {
+export function Footer({
+  contact = CONTACT,
+  tagline = "AML Consumer Care – supported by AmLion Malaysia as its strategic manufacturing partner",
+  credit = "Design & Developed by Opseek agency",
+}: {
+  contact?: SiteContactDTO;
+  tagline?: string;
+  credit?: string;
+}) {
+  const tel = contact.phone.replace(/[^+\d]/g, "");
   return (
     <footer className="ft">
       <div className="ft-inner">
         <div className="ft-cols">
           <div className="ft-brand">
             <Image src="/footer/logo.svg" width={121} height={46} alt="AML Consumer Care Ltd" />
-            <p>AML Consumer Care – supported by AmLion Malaysia as its strategic manufacturing partner</p>
-            <AskButton className="ft-btn" />
+            <p>{tagline}</p>
+            <AskButton className="ft-btn" phone={contact.phone} />
           </div>
 
           <div className="ft-col">
             <h4>Headquarters</h4>
             <ul className="ft-addr">
               <Item icon="location">
-                {CONTACT.address.map((l, i) => <span key={l}>{l}{i < CONTACT.address.length - 1 && <br />}</span>)}
+                {contact.address.map((l, i) => <span key={l}>{l}{i < contact.address.length - 1 && <br />}</span>)}
               </Item>
             </ul>
           </div>
@@ -37,16 +45,16 @@ export function Footer() {
           <div className="ft-col">
             <h4>Contact</h4>
             <ul>
-              <Item icon="call"><a href={`tel:${tel}`}>{CONTACT.phone}</a></Item>
-              <Item icon="globe"><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></Item>
-              <Item icon="clock">{CONTACT.hours}</Item>
+              <Item icon="call"><a href={`tel:${tel}`}>{contact.phone}</a></Item>
+              <Item icon="globe"><a href={`mailto:${contact.email}`}>{contact.email}</a></Item>
+              <Item icon="clock">{contact.hours}</Item>
             </ul>
           </div>
         </div>
 
         <div className="ft-bar">
           <span>© {new Date().getFullYear()} AML Consumer Care Ltd. All rights reserved.</span>
-          <span>Design &amp; Developed by Opseek agency</span>
+          <span>{credit}</span>
         </div>
       </div>
 

@@ -1,7 +1,10 @@
 import { BENEFITS, FAQS } from "@/data/consumer";
 
+type BenefitItem = { title: string; text: string; color: string; ink: string };
+type FaqItem = { q: string; a: string };
+
 /** Why choose AML: four reasons a shopper can repeat. */
-export function Why() {
+export function Why({ benefits = BENEFITS as unknown as BenefitItem[] }: { benefits?: BenefitItem[] }) {
   return (
     <section className="block" id="why">
       <div className="wrap">
@@ -9,7 +12,7 @@ export function Why() {
           <h2 className="h2" style={{ maxWidth: "14em" }}>Four reasons to pick it <span className="soft">off the shelf</span></h2>
         </div>
         <div className="why">
-          {BENEFITS.map((b, i) => (
+          {benefits.map((b, i) => (
             <article key={b.title} className="why-card reveal" style={{ background: b.color, color: b.ink }}>
               <span className="why-n">{i + 1}</span>
               <h3>{b.title}</h3>
@@ -23,7 +26,7 @@ export function Why() {
 }
 
 /** FAQ: native details elements, so it works without JavaScript. */
-export function Faq() {
+export function Faq({ faqs = FAQS as unknown as FaqItem[] }: { faqs?: FaqItem[] }) {
   return (
     <section className="block" id="faq">
       <div className="wrap faq-wrap">
@@ -31,7 +34,7 @@ export function Faq() {
           <h2 className="h2">Before you buy</h2>
         </div>
         <div className="faq">
-          {FAQS.map((f) => (
+          {faqs.map((f) => (
             <details key={f.q} className="faq-item reveal">
               <summary>{f.q}<span className="plus" aria-hidden="true" /></summary>
               <p>{f.a}</p>
