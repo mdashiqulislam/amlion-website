@@ -552,7 +552,7 @@ section.block { padding-block: clamp(80px, 10vw, 136px) 0; }
 .hero3-slide--banner .hero3-img { object-fit: contain; }
 /* On narrower cards the main banner is cropped: crop from the right so the products move away from the text */
 .hero3-slide--copy .hero3-img { object-position: 0% 50%; }
-.hero3-cap { display: none; } /* phones and tablets only, see the 1080px query */
+.hero3-cap { display: none; } /* captions are not shown at any width: every banner shows its own artwork */
 .hero3-backdrop { object-fit: cover; z-index: 0; filter: blur(28px) saturate(1.1); transform: scale(1.15); user-select: none; pointer-events: none; }
 /* The main banner's left side is light green: a deep green wash behind the text keeps it readable, and clears before the products */
 .hero3-slide--copy::after {
@@ -598,26 +598,14 @@ section.block { padding-block: clamp(80px, 10vw, 136px) 0; }
   .hero3-track { gap: 12px; }
   .hero3-slide { flex-basis: calc(100% - 12px); }
 }
-/* Phones and tablets: text on top, the whole banner along the bottom at its own ratio */
+/* Tablets and phones: the same banner carousel as desktop, scaled down. Every card keeps the banners' own 1352 x 572 ratio and
+   shows the whole artwork with no caption; on the main banner only the headline and button stay (phones: see the 720px block). */
 @media (max-width: 1080px) {
-  .hero3-slide { aspect-ratio: auto; height: auto; }
-  /* the main banner sits whole along the bottom (its own 1352 x 572 ratio), the text above it on the banner's blue */
-  .hero3-slide--copy .hero3-img { top: auto !important; bottom: 0 !important; height: calc(100cqw * 572 / 1352) !important; } /* next/image sets inset and height inline */
-  .hero3-slide--copy::after { inset: auto 0 0; height: calc(100cqw * 572 / 1352); background: linear-gradient(180deg, var(--slide-bg, #031F18) 0%, transparent 45%); }
-  .hero3-copy { position: relative; inset: auto; justify-content: flex-start; padding: 36px 22px calc(100cqw * 572 / 1352 + 20px); }
+  .hero3-sub { display: none; }
   .hero3-btn { margin-top: 28px; }
-  .hero3-sub { margin-top: 16px; max-width: none; font-size: 16px; }
-  .hero3-title { font-size: clamp(26px, 7.4cqw, 40px); }
-  /* Banners: the artwork sits whole along the bottom like the main card's photo, with a short caption above it */
+  .hero3-slide--copy::after { background: linear-gradient(90deg, rgba(6, 52, 20, .96) 24%, rgba(6, 52, 20, 0) 75%); }
   .hero3-slide--banner { background: var(--surface); }
   .hero3-slide--banner .hero3-backdrop { display: none; }
-  .hero3-slide--banner .hero3-img { top: auto !important; bottom: 0 !important; height: calc(100cqw * 572 / 1352) !important; object-fit: cover; }
-  .hero3-cap { position: absolute; inset: 0 0 calc(100cqw * 572 / 1352); display: flex; flex-direction: column; align-items: flex-start; padding: 36px 22px 24px; color: var(--ink); }
-  .hero3-cap p { margin: 0; }
-  .hero3-cap-brand { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .hero3-cap-title { margin-top: 14px !important; font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 7.4cqw, 40px); line-height: 1.06; letter-spacing: -0.03em; color: var(--navy); }
-  .hero3-cap-line { margin-top: 12px !important; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
-  .hero3-cap-link { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; padding-bottom: 2px; font-size: 15px; font-weight: 600; color: var(--navy); border-bottom: 1.5px solid var(--cta); }
 }
 
 /* ---------- Story tiles ---------- */
