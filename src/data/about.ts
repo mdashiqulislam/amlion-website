@@ -32,13 +32,13 @@ export type Person = { name: string; role: string; photo?: string };
 const photo = (slug: string) => `/team/${slug}.webp`;
 
 export const TEAM: Person[] = [
-  { name: "Anisur Rahman", role: "CEO", photo: photo("anisur-rahman") },
+  { name: "Anisur Rahman", role: "CEO & Director", photo: photo("anisur-rahman") },
   { name: "Md. Kamrul Hasan Mehedi", role: "Head of Sales", photo: photo("kamrul-hasan-mehedi") },
   { name: "Khandakar Nazmul Islam", role: "Accounts & Finance", photo: photo("nazmul-islam") },
   { name: "Fayjus Salehin", role: "Distribution", photo: photo("fayjus-salehin") },
-  { name: "Md. Shahadat Hossain", role: "Sales & Marketing", photo: photo("shahadat-hossain") },
+  { name: "Md. Shahadat Hossain", role: "Sales Development", photo: photo("shahadat-hossain") },
   { name: "Md. Fahim Ahmed", role: "HR & Admin", photo: photo("fahim-ahmed") },
   { name: "Omar Faruk", role: "Accounts", photo: photo("omar-faruk") },
-  { name: "Md. Tawfique Hasan", role: "Branding & Marketing", photo: photo("tawfique-hasan") },
+  { name: "Md. Tawfique Hasan", role: "Brand & Innovation", photo: photo("tawfique-hasan") },
   { name: "Seba Guda", role: "Administration", photo: photo("seba-guda") },
 ];
